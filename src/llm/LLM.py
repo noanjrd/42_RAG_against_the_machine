@@ -5,8 +5,7 @@ from typing import Any
 
 
 class LLM:
-    """Qwen3-0.6B tokenizer and causal language model.
-    """
+    """Qwen3-0.6B tokenizer and causal language model."""
     def __init__(self) -> None:
         """Load the tokenizer and the model from Hugging Face.
 

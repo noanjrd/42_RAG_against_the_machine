@@ -126,9 +126,8 @@ uv run python -m src evaluate \
 
 - [vLLM documentation](https://docs.vllm.ai/)
 - [Qwen3 model card](https://huggingface.co/Qwen/Qwen3-0.6B)
-- [Robertson & Zaragoza, *The Probabilistic Relevance Framework: BM25 and Beyond*](https://www.staff.city.ac.uk/~sbrp622/papers/foundations_bm25_review.pdf)
-- [Introduction to Information Retrieval (Manning et al.)](https://nlp.stanford.edu/IR-book/)
-- [Lewis et al., *Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks*](https://arxiv.org/abs/2005.11401)
+- [Axopen, *Comment fonctionne un RAG ?*](https://www.axopen.com/blog/2025/08/comment-fonctionne-un-rag/) (in French)
+- [GeeksforGeeks, *What is BM25 (Best Matching 25) algorithm?*](https://www.geeksforgeeks.org/nlp/what-is-bm25-best-matching-25-algorithm/)
 - [Python Fire](https://github.com/google/python-fire), [pydantic](https://docs.pydantic.dev/), [uv](https://docs.astral.sh/uv/), [Hugging Face Transformers](https://huggingface.co/docs/transformers)
 
 **Use of AI:** AI assistants were used for explanations of RAG and BM25 concepts, for reviewing code and for drafting and polishing documentation (including this README). The design, chunking and retrieval logic were written and tuned by the author, and every AI suggestion was reviewed and tested before being kept.

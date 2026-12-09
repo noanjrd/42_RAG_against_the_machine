@@ -9,5 +9,6 @@ class Token():
         document_frequency: Number of chunks containing the token.
     """
     def __init__(self, token: str) -> None:
+        """Create a token with a document frequency of zero."""
         self.token = token
         self.document_frequency = 0

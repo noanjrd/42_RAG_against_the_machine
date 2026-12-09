@@ -15,6 +15,7 @@ class Rag:
     answer, answer_dataset) exposed by Fire.
     """
     def __init__(self) -> None:
+        """Create the command line interface (no state)."""
         pass
 
     def index(self, max_chunk_size: int = 2000) -> None:

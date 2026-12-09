@@ -59,11 +59,8 @@ def start_answering_dataset(student_search_results_path: str,
     file = file["search_results"]
     file_n = len(file)
     llm = LLM()
-    index = 0
     for q in tqdm(file, desc="Answering"):
         try:
-            if index == 1:
-                break
             prompt = make_prompt(q["question"], q["retrieved_sources"])
             answer = llm.answer(prompt)
             MiniAns = MinimalAnswer(

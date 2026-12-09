@@ -1,3 +1,4 @@
+"""Helpers shared by indexing, searching and answering."""
 import re
 import keyword
 from typing import Any

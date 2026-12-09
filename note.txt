@@ -1,8 +1,2 @@
 change the lint command with . instead or src at evaluation
-remove the index == 1 break in answering
-complete the resources
 
-
-Erros:
-searching before indexing
-answering before searching

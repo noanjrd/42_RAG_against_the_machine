@@ -1,3 +1,4 @@
+"""Recall@k evaluation of saved search results."""
 import json
 from pydantic import ValidationError
 from ..models.student_search import MinimalSearchResults
