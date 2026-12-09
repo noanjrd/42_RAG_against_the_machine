@@ -14,13 +14,17 @@ A Retrieval-Augmented Generation (RAG) system that answers questions about the [
 
 Requirements: Python 3.13+, [uv](https://docs.astral.sh/uv/), about 2.5 GB of free RAM, and network access once to download the Qwen3-0.6B weights (about 1.2 GB, cached afterwards).
 
+**Important:** the questions (datasets) and the vLLM repository (corpus) are not included in this repository. They must be downloaded from the project page on the intranet, and placed in `compressed/` before running the commands below.
+
 ```bash
 make install                                   # uv sync
 
-# the corpus and datasets are shipped zipped in compressed/
-mkdir -p data/raw data/datasets
+# the corpus and datasets, downloaded from the project page, are zipped in compressed/
+mkdir -p data/raw
 unzip compressed/vllm-0.10.1.zip -d data/raw
-unzip compressed/datasets.zip -d data
+unzip compressed/datasets_public.zip -d data       # gives data/datasets_public/public/AnsweredQuestions
+mv data/datasets_public/public data/datasets       # the commands below expect data/datasets/AnsweredQuestions
+rmdir data/datasets_public
 
 uv run python -m src index --max_chunk_size 2000
 uv run python -m src search "How to configure the OpenAI server?" --k 5
