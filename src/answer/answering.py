@@ -68,7 +68,6 @@ def start_answering_dataset(student_search_results_path: str,
                 question_id=q["question_id"],
                 question=q["question"],
                 retrieved_sources=q["retrieved_sources"])
-            index += 1
             output["search_results"].append(MiniAns.model_dump())
         except Exception:
             continue
