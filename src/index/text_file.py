@@ -21,6 +21,8 @@ def chunk_large_text(max_chunk_size: int, file: str, index: int,
     n = len(subtexts)
     for i in range(n):
         content = subtexts[i]
+        if len(content.strip()) < 4:
+            continue
         first = max_chunk_size * i + index
         last = first + min(max_chunk_size, len(content))
         chunks.append(
@@ -66,7 +68,7 @@ def chunk_text(
         current_index = index + \
             sum(len_subtexts[:i_sub]) + len(split_chars[split_chars_i]) * i_sub
         current_para_len = len_subtexts[i_sub]
-        if current_para_len > max_chunk_size and split_chars_i >= len(
+        if current_para_len > max_chunk_size and split_chars_i < len(
                 split_chars) - 1:
             chunks += chunk_text(max_chunk_size,
                                  file,

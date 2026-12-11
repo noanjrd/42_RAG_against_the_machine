@@ -3,6 +3,7 @@ import ast
 from ast import AST
 from .Chunk import Chunk
 from ..utils import split_evey_n_character
+from .text_file import chunk_large_text
 
 
 def large_code_chunk(
@@ -67,6 +68,7 @@ def chunk_python_code(max_chunk_size: int, file: str) -> list[Chunk]:
 
     chunks = []
     index = 0
+    old_index = 0
     for node in ast.walk(tree):
         if isinstance(node, ast.FunctionDef):
             if node.end_lineno is None:
@@ -76,6 +78,8 @@ def chunk_python_code(max_chunk_size: int, file: str) -> list[Chunk]:
             if content is None:
                 continue
             code_size = len(content)
+            chunks += chunk_large_text(max_chunk_size, file, old_index, source[old_index:index])
+            old_index = index + code_size
             if code_size > max_chunk_size:
                 chunks += large_code_chunk(max_chunk_size,
                                            index, source, node, file)

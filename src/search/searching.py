@@ -77,8 +77,8 @@ def calculate_BM25(chunks: list[dict[str, Any]],
         For each question, the (chunk index, score) pairs sorted by
         decreasing score.
     """
-    k1 = 1
-    b = 0.5
+    k1 = 1.2
+    b = 0.75
     questions_len = len(tokenized_quest)
     top_k_chunks: list[list[tuple[int, float]]] = [
         [] for _ in range(questions_len)]
