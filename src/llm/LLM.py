@@ -29,6 +29,7 @@ class LLM:
             The tokens.
         """
         tokenized: list[str] = self.tokenizer.tokenize(text)
+        # tokenized = text.split(' ')
         return tokenized
 
     def answer(self, prompt: str) -> str:

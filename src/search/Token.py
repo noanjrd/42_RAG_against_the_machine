@@ -1,7 +1,7 @@
 """Query token with its document frequency."""
 
 
-class Token():
+class Word():
     """A query token used by the BM25 search.
 
     Attributes:

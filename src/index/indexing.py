@@ -61,11 +61,11 @@ def tokenize_content(chunks: list[Chunk]) -> None:
     for i in tqdm(range(n_chunks), desc="Tokenizing"):
         chunk = chunks[i]
         content = chunk.content.lower()
-        tokenized = llm.tokenize(content)
-        tokenized = remove_stopwords(tokenized)
+        # tokenized = llm.tokenize(content)
+        tokenized = remove_stopwords(re.findall(r"[a-z0-9_]+",content) )
         chunk.tokenized = tokenized
+        tokenized += path_token(chunk.file_path)
         if chunk.is_code:
-            tokenized += path_token(chunk.file_path)
             chunk.tokenized += add_identifiers(chunk.content)
     # print(t)
 

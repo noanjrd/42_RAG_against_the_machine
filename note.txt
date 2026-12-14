@@ -1,2 +1,46 @@
 change the lint command with . instead or src at evaluation
 
+What's going wrong now
+Your text chunks are tiny. The median doc chunk is 24 characters, and 17.6k of 24.7k text chunks are under 200 characters. chunk_text splits a big section on \n\n and then \n, but never merges the small pieces back up to max_chunk_size. So the ~1000-character section a question points at becomes dozens of one-line chunks. These score badly in BM25 and often fail the IoU ≥ 0.05 check even when the file is right. That was the case for 12 of your 29 misses.
+Qwen's tokenizer splits words into pieces. Fragments like quant, ization or requ match all over the corpus, so they say little about which chunk is relevant. It also doesn't connect request with requests.
+Chunks lose their context. A paragraph in the middle of docs/cli/serve.md doesn't contain the words "CLI" or "serve". The heading above it does, but the chunk never sees it.
+What I measured (docs Recall@5, with chunk merging)
+chunk size	Qwen tokens	words + stemming	words + stemming + headings
+600	0.79	0.83	0.86
+1500	0.79	0.83	0.86
+2000	0.74	0.83	0.86
+Each cell is the best of b = 0.5, 0.75 and 1.0. With word tokens, b = 0.5 is best at every size.
+
+The fixes
+1. Merge adjacent small chunks after chunk_text in text_file.py:
+
+
+def merge_chunks(chunks: list[Chunk], max_size: int, text: str) -> list[Chunk]:
+    out: list[Chunk] = []
+    for c in chunks:
+        if out and c.last_char_index - out[-1].first_char_index <= max_size:
+            out[-1].last_char_index = c.last_char_index
+            out[-1].content = text[out[-1].first_char_index:out[-1].last_char_index]
+        else:
+            out.append(c)
+    return out
+2. Use word tokens with light stemming instead of llm.tokenize, for both indexing and queries. The same function must be used on both sides:
+
+
+def stem(w: str) -> str:
+    for s in ("ing", "ed", "es", "s"):
+        if len(w) > len(s) + 3 and w.endswith(s):
+            return w[:-len(s)]
+    return w
+
+def words(text: str) -> list[str]:
+    out = []
+    for w in re.findall(r"[a-z0-9_]+", text.lower()):
+        parts = [w] + [p for p in w.split("_") if p and p != w]
+        out += [stem(p) for p in parts if p not in STOPWORDS]
+    return out
+This also covers what add_identifiers does, because it splits snake_case names.
+
+3. Add heading tokens to each markdown chunk. Find the headings with re.finditer(r'^(#{1,4}) (.*)$', text, re.M). To each chunk's tokens, add the words of the closest heading above it and of the document's first heading. You already add the file path tokens.
+
+4. Set b = 0.5 in calculate_BM25. Your uncommitted change sets it to 1, which only helped because the chunks were tiny.

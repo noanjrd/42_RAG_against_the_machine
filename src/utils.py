@@ -36,8 +36,14 @@ def split_evey_n_character(max_chunk_size: int, text: str) -> list[str]:
                      for i in range(0, n, max_chunk_size)]
     return splitted_text
 
+def stem(word: str):
+    for end in ['s', "ed", "ing"]:
+        if word.endswith(end):
+            word = word[:-len(end)]
+            return word
+    return word
 
-def remove_stopwords(tokens: list[str]) -> list[str]:
+def remove_stopwords(words: list[str]) -> list[str]:
     """Normalize tokens and drop stopwords and punctuation.
 
     Removes the leading BPE space marker of tokens and replaces accented
@@ -50,13 +56,13 @@ def remove_stopwords(tokens: list[str]) -> list[str]:
         The normalized tokens that are not empty nor stopwords.
     """
     result: list[str] = []
-    for token in tokens:
-        word = token.lstrip("Ġ")
-        word = word.replace('é', 'e')
-        word = word.replace('è', 'e')
-        word = word.replace('à', 'a')
-        if word and word not in STOPWORDS:
-            result.append(word)
+    for word in words:
+        new_word = word.replace('é', 'e')
+        new_word = new_word.replace('è', 'e')
+        new_word = new_word.replace('à', 'a')
+        new_word = stem(new_word)
+        if new_word and new_word not in STOPWORDS:
+            result.append(new_word)
     return result
 
 

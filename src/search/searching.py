@@ -10,7 +10,7 @@ from tqdm import tqdm
 from ..utils import remove_stopwords
 from ..models.rag_dataset import RagDataset
 from ..llm.LLM import LLM
-
+import re
 
 def open_chunks() -> list[dict[str, Any]]:
     """Load the chunks saved in data/processed/index.json.
@@ -78,7 +78,7 @@ def calculate_BM25(chunks: list[dict[str, Any]],
         decreasing score.
     """
     k1 = 1.2
-    b = 0.75
+    b = 0.5
     questions_len = len(tokenized_quest)
     top_k_chunks: list[list[tuple[int, float]]] = [
         [] for _ in range(questions_len)]
@@ -198,7 +198,7 @@ def start_searching_dataset(dataset_path: str,
     tokenized_questions = []
     llm = LLM()
     for question in rag_dataset.rag_questions:
-        tokens = llm.tokenize(question.question.lower())
+        tokens = re.findall(r"[a-z0-9_]+", question.question.lower())
         tokens = list(set(tokens))
         tokens = remove_stopwords(tokens)
         # tokens += add_identifiers(question.question)
@@ -229,15 +229,7 @@ def start_searching_dataset(dataset_path: str,
 
 
 def start_searching(llm: LLM, query: str, k: int) -> dict[str, Any]:
-    """Search the k best chunks for one query and print them.
-
-    Args:
-        llm: LLM whose tokenizer is used.
-        query: The question.
-        k: Number of chunks to retrieve.
-
-    Returns:
-        A dictionary with "k", "question" and "retrieved_sources".
+    """
     """
     tokenized_query = llm.tokenize(query.lower())
     tokenized_query = remove_stopwords(tokenized_query)
