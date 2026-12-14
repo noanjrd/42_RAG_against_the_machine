@@ -5,16 +5,16 @@ index:
 	 uv run python -m src index
 
 search:
-	HF_HUB_OFFLINE=1 uv run python -m src search "where will i be able to see the benchmark results" --k 5
+	uv run python -m src search "where will i be able to see the benchmark results" --k 5
 
 search_dataset_docs:
-	HF_HUB_OFFLINE=1 uv run python -m src search_dataset --dataset_path ./data/datasets/UnansweredQuestions/dataset_docs_public.json --save_directory data/output/search_results/UnansweredQuestions --k 10
+	uv run python -m src search_dataset --dataset_path ./data/datasets/UnansweredQuestions/dataset_docs_public.json --save_directory data/output/search_results/UnansweredQuestions --k 10
 
 search_dataset_code:
-	HF_HUB_OFFLINE=1 uv run python -m src search_dataset --dataset_path ./data/datasets/UnansweredQuestions/dataset_code_public.json --save_directory data/output/search_results/UnansweredQuestions --k 10
+	uv run python -m src search_dataset --dataset_path ./data/datasets/UnansweredQuestions/dataset_code_public.json --save_directory data/output/search_results/UnansweredQuestions --k 10
 
 answer:
-	uv run python -m src answer "what are the standards?" --k 5
+	uv run python -m src answer "what is the current coverage of vLLM?" --k 5
 
 answer_dataset_docs:
 	uv run python -m src answer_dataset --student_search_results_path data/output/search_results/UnansweredQuestions/dataset_docs_public.json --save_directory data/output/search_results_and_answer/UnansweredQuestions

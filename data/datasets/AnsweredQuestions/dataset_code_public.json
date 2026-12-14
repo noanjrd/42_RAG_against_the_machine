@@ -1,1386 +1,1400 @@
 {
   "rag_questions": [
     {
-      "question_id": "189c8b8a-e59c-4fca-92ad-c02df42cbe40",
-      "question": "What activation formats does the fused batched MoE layer return in vLLM?",
-      "answer": "The fused batched MoE layer returns a tuple of two `mk.FusedMoEActivationFormat.BatchedExperts` values from its `activation_formats` property.",
+      "question_id": "f2893710-0ebc-41a5-af16-00f3461cf34f",
+      "question": "What prefixes does the AutoWeightsLoader skip in NemotronNASForCausalLM when tie_word_embeddings is True?",
+      "answer": "When tie_word_embeddings is True, the AutoWeightsLoader skips prefixes [\"lm_head.\"], otherwise it skips no prefixes (None).",
       "sources": [
         {
-          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/layers/fused_moe/fused_batched_moe.py",
-          "first_character_index": 28416,
-          "last_character_index": 28975
+          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/models/nemotron_nas.py",
+          "first_character_index": 18853,
+          "last_character_index": 19207
         }
       ],
       "difficulty": "synthetic",
       "is_valid": true
     },
     {
-      "question_id": "02789461-05fd-435d-9673-91606102d6c9",
-      "question": "What are the default values for FP8_MIN and FP8_MAX constants in vLLM's triton_flash_attention module?",
-      "answer": "FP8_MIN defaults to float8_info.min and FP8_MAX defaults to float8_info.max in the triton_flash_attention module.",
+      "question_id": "fb1519dc-a907-45e6-9dad-bb5fb157649a",
+      "question": "What is the default value of the bias parameter in Glm4vPatchMerger's constructor?",
+      "answer": "The default value of the bias parameter in Glm4vPatchMerger's constructor is False.",
       "sources": [
         {
-          "file_path": "data/raw/vllm-0.10.1/vllm/attention/ops/triton_flash_attention.py",
-          "first_character_index": 13507,
-          "last_character_index": 13600
+          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/models/glm4_1v.py",
+          "first_character_index": 16308,
+          "last_character_index": 16560
         }
       ],
       "difficulty": "synthetic",
       "is_valid": true
     },
     {
-      "question_id": "e852801e-b909-4360-82ea-cedb2a1be919",
-      "question": "What determines whether vLLM's sampler returns Pythonized results or deferred Pythonization arguments?",
-      "answer": "The `skip_sampler_cpu_output` flag in `sampling_metadata` determines this behavior. When `skip_sampler_cpu_output` is False, the sampler returns Pythonized sample results and sampled token IDs. When True, it returns deferred Pythonization arguments and sampled token IDs instead.",
+      "question_id": "786abebd-493d-4879-9293-f4330f630ae7",
+      "question": "What operation does ExecutorWithExternalLauncher use when reducing memory values across all ranks?",
+      "answer": "ExecutorWithExternalLauncher uses `dist.ReduceOp.MIN` operation when performing all_reduce on memory_tensor to get the minimum available memory across all ranks.",
       "sources": [
         {
-          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/layers/sampler.py",
-          "first_character_index": 27480,
-          "last_character_index": 28492
+          "file_path": "data/raw/vllm-0.10.1/vllm/v1/executor/abstract.py",
+          "first_character_index": 3851,
+          "last_character_index": 4533
         }
       ],
       "difficulty": "synthetic",
       "is_valid": true
     },
     {
-      "question_id": "0d29b0e8-686c-41b7-9a48-50f8e4bc63de",
-      "question": "What's the default value of trust_remote_code in vLLM's LLM class constructor?",
-      "answer": "The default value of trust_remote_code in the LLM class constructor is False.",
+      "question_id": "27bcbb17-2831-4749-9b0f-b1a31518de79",
+      "question": "What are the default values for the optional parameters in QWenBlock's __init__ method?",
+      "answer": "In QWenBlock's __init__ method, cache_config and quant_config both default to None, while prefix defaults to an empty string \"\".",
       "sources": [
         {
-          "file_path": "data/raw/vllm-0.10.1/vllm/entrypoints/llm.py",
-          "first_character_index": 64076,
-          "last_character_index": 64088
+          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/models/qwen.py",
+          "first_character_index": 5132,
+          "last_character_index": 5379
         }
       ],
       "difficulty": "synthetic",
       "is_valid": true
     },
     {
-      "question_id": "4235480a-cd9e-42a5-a852-b562386a83a3",
-      "question": "What determines the values in cudagraph_inputs_embeds when capturing CUDA graph shapes in vLLM's ModelRunner?",
-      "answer": "The cudagraph_inputs_embeds values are determined by `self.model_config.enable_prompt_embeds`: if True, it uses `(True, False)` to test both embedding modes; if False, it uses `(False,)` to only test without embeddings.",
+      "question_id": "de47fb0a-68d9-47a7-b89d-76c97ba1f5d8",
+      "question": "What is the default value of the max_len parameter in vLLM's make_ndarray_with_pad function?",
+      "answer": "The default value of the max_len parameter in make_ndarray_with_pad is None. When None, the function automatically calculates max_len as the maximum length among all inner lists in the input.",
       "sources": [
         {
-          "file_path": "data/raw/vllm-0.10.1/vllm/worker/model_runner.py",
-          "first_character_index": 64028,
-          "last_character_index": 64925
+          "file_path": "data/raw/vllm-0.10.1/vllm/utils/__init__.py",
+          "first_character_index": 39254,
+          "last_character_index": 39902
         }
       ],
       "difficulty": "synthetic",
       "is_valid": true
     },
     {
-      "question_id": "6ffdf5f6-fcd3-4d11-8227-8bedd9b33296",
-      "question": "What conditions must be met for vLLM's ModelRunner to use CUDA graphs instead of the regular model?",
-      "answer": "Two conditions must be met: `prefill_meta` must be `None` and `decode_meta.use_cuda_graph` must be `True`. When both conditions are satisfied, the ModelRunner uses `self.graph_runners[virtual_engine]` instead of `self.model`.",
+      "question_id": "80eacae8-234b-4bc8-8644-c41c00128799",
+      "question": "What does the forward method of Qwen2VisionRotaryEmbedding return?",
+      "answer": "The forward method returns a torch.Tensor after applying layer normalization, reshaping the input tensor to (-1, self.hidden_size), and passing it through a 3-component MLP consisting of mlp_fc1, mlp_act activation function, and mlp_fc2.",
       "sources": [
         {
-          "file_path": "data/raw/vllm-0.10.1/vllm/worker/model_runner.py",
-          "first_character_index": 73641,
-          "last_character_index": 74639
+          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/models/qwen2_vl.py",
+          "first_character_index": 19339,
+          "last_character_index": 19687
         }
       ],
       "difficulty": "synthetic",
       "is_valid": true
     },
     {
-      "question_id": "c854f979-7900-4772-86c6-f95715529e2d",
-      "question": "What is the default timeout value for vLLM RPC operations?",
-      "answer": "The default RPC timeout is determined by the VLLM_RPC_TIMEOUT environment variable, which is imported from vllm.envs in the multiprocessing client module.",
+      "question_id": "fefdf9a6-79eb-4784-b095-d2cdee1de4fa",
+      "question": "What is the default value of the global_num_experts parameter in IPEXFusedMOE's __call__ method?",
+      "answer": "The default value of the global_num_experts parameter in IPEXFusedMOE's __call__ method is -1.",
       "sources": [
         {
-          "file_path": "data/raw/vllm-0.10.1/vllm/engine/multiprocessing/client.py",
-          "first_character_index": 1658,
-          "last_character_index": 2238
+          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/layers/fused_moe/cpu_fused_moe.py",
+          "first_character_index": 184,
+          "last_character_index": 1155
         }
       ],
       "difficulty": "synthetic",
       "is_valid": true
     },
     {
-      "question_id": "48891f49-3fe1-42f9-8bce-4fc4c8027428",
-      "question": "What does the Gemma3ForCausalLM constructor assert about the tie_word_embeddings configuration?",
-      "answer": "The constructor asserts that `config.tie_word_embeddings` must be enabled (True), as indicated by the assertion `assert config.tie_word_embeddings` with the comment stating that currently all existing Gemma models have this feature enabled.",
+      "question_id": "7f7f55d5-4c44-427e-9427-d68d68a0e5d6",
+      "question": "What are the supported group sizes for GPTQ quantization in vLLM?",
+      "answer": "The supported group sizes are [-1, 32, 64, 128] as defined in the SUPPORTED_GROUP_SIZES constant.",
       "sources": [
         {
-          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/models/gemma3.py",
-          "first_character_index": 19530,
-          "last_character_index": 20493
+          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/layers/quantization/utils/quant_utils.py",
+          "first_character_index": 12727,
+          "last_character_index": 13259
         }
       ],
       "difficulty": "synthetic",
       "is_valid": true
     },
     {
-      "question_id": "0d9b0dbb-a25d-47eb-b35b-ce02e23fda2b",
-      "question": "What value is passed for ngroups when has_groups is False in the _bmm_chunk_fwd_kernel call?",
-      "answer": "When has_groups is False, the value 1 is passed for the ngroups parameter in the _bmm_chunk_fwd_kernel call.",
+      "question_id": "d1163742-5943-452c-890d-614f016996e2",
+      "question": "What dimensions does the qkv tensor get split into in ChatGLM's forward method?",
+      "answer": "In the ChatGLM forward method, the qkv tensor is split into three parts with dimensions [self.q_size, self.kv_size, self.kv_size] along the last dimension (-1), representing the query, key, and value components respectively.",
       "sources": [
         {
-          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/layers/mamba/ops/ssd_bmm.py",
-          "first_character_index": 7762,
-          "last_character_index": 8640
+          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/models/chatglm.py",
+          "first_character_index": 4910,
+          "last_character_index": 5569
         }
       ],
       "difficulty": "synthetic",
       "is_valid": true
     },
     {
-      "question_id": "442c5e35-6424-4acf-8e79-f6da53e478b0",
-      "question": "What is the default cudagraph_support value for TritonAttentionMetadataBuilder?",
-      "answer": "The default cudagraph_support value for TritonAttentionMetadataBuilder is AttentionCGSupport.ALWAYS.",
+      "question_id": "fb241d75-e33a-4218-9da3-7da5d842fa67",
+      "question": "What is the bias attribute set to when the bias parameter is False in vLLM's linear layer?",
+      "answer": "The bias attribute is set to None when the bias parameter is False.",
       "sources": [
         {
-          "file_path": "data/raw/vllm-0.10.1/vllm/v1/attention/backends/triton_attn.py",
-          "first_character_index": 2171,
-          "last_character_index": 2927
+          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/layers/linear.py",
+          "first_character_index": 63331,
+          "last_character_index": 64222
         }
       ],
       "difficulty": "synthetic",
       "is_valid": true
     },
     {
-      "question_id": "d39bfccf-9478-4c98-978d-574c596049b2",
-      "question": "What does the get_num_new_matched_tokens method in NIXLConnector return?",
-      "answer": "The get_num_new_matched_tokens method in NIXLConnector returns a tuple containing two values: an integer representing the number of tokens that can be loaded from the external KV cache beyond what is already computed, and a boolean indicating whether the external KV cache tokens will be loaded asynchronously (between scheduler steps).",
+      "question_id": "8af9022d-8ce0-437b-a0ff-4395083acf6c",
+      "question": "What parameter controls per-token quantization in the cutlass_moe_mm operation?",
+      "answer": "The `per_act_token` parameter controls per-token quantization in the `ops.cutlass_moe_mm` function call.",
       "sources": [
         {
-          "file_path": "data/raw/vllm-0.10.1/vllm/distributed/kv_transfer/kv_connector/v1/nixl_connector.py",
-          "first_character_index": 9604,
-          "last_character_index": 10551
+          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/layers/fused_moe/cutlass_moe.py",
+          "first_character_index": 8414,
+          "last_character_index": 9047
         }
       ],
       "difficulty": "synthetic",
       "is_valid": true
     },
     {
-      "question_id": "870c92da-36bb-4c17-9bdc-0fdbf401105a",
-      "question": "What types are supported as containers in vLLM's JSONTree type definition?",
-      "answer": "The JSONTree type definition in vLLM supports dict, list, and tuple as container types, with dict keys being strings and all containers able to hold nested JSONTree structures or leaf values of type _T.",
+      "question_id": "a045aa53-ff6b-44d6-a81f-ef8559f473ce",
+      "question": "What are the default values for client_count and client_index when creating an EngineClient in vLLM's API server?",
+      "answer": "The default value for client_count is 1 and the default value for client_index is 0. These defaults are used when the respective keys are not present in the client_config dictionary.",
       "sources": [
         {
-          "file_path": "data/raw/vllm-0.10.1/vllm/utils/jsontree.py",
-          "first_character_index": 0,
-          "last_character_index": 895
+          "file_path": "data/raw/vllm-0.10.1/vllm/entrypoints/openai/api_server.py",
+          "first_character_index": 8496,
+          "last_character_index": 9409
         }
       ],
       "difficulty": "synthetic",
       "is_valid": true
     },
     {
-      "question_id": "925270df-9998-43ab-8603-2ef13c809987",
-      "question": "What value does _MAX_IMAGE_SIZE use in vLLM's keye model for determining the image size with most features?",
-      "answer": "The `get_image_size_with_most_features` method in the keye model uses `_MAX_IMAGE_SIZE` for both `image_width` and `image_height` parameters when calling `_get_vision_info` to determine the maximum image size.",
-      "sources": [
-        {
-          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/models/keye.py",
-          "first_character_index": 38439,
-          "last_character_index": 39000
-        }
-      ],
-      "difficulty": "synthetic",
-      "is_valid": true
-    },
-    {
-      "question_id": "6d8a314a-59fa-401c-992b-af647969a6ca",
-      "question": "What is the default language value when None is passed to Whisper's validate_language method?",
-      "answer": "When language is None, the validate_language method defaults to \"en\" and logs a warning message suggesting users can pass a different language in the TranscriptionRequest.",
-      "sources": [
-        {
-          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/models/whisper.py",
-          "first_character_index": 27004,
-          "last_character_index": 27669
-        }
-      ],
-      "difficulty": "synthetic",
-      "is_valid": true
-    },
-    {
-      "question_id": "87977215-9db5-43a6-9e34-186cdfca86ed",
-      "question": "What condition determines whether batch reordering is skipped in GPUModelRunner's update_batch_order method?",
-      "answer": "Batch reordering is skipped when the number of kv_cache_groups in the kv_cache_config is zero (len(self.kv_cache_config.kv_cache_groups) == 0).",
-      "sources": [
-        {
-          "file_path": "data/raw/vllm-0.10.1/vllm/v1/worker/gpu_model_runner.py",
-          "first_character_index": 18368,
-          "last_character_index": 19367
-        }
-      ],
-      "difficulty": "synthetic",
-      "is_valid": true
-    },
-    {
-      "question_id": "3be219c4-dec6-4b83-a6e1-39497cf4affd",
-      "question": "What are the default values for tensor fields in vLLM's AiterMLAMetadata class?",
-      "answer": "All tensor fields in AiterMLAMetadata have a default value of None: block_table_bound, paged_kv_indptr, paged_kv_indices, paged_kv_last_page_lens, and qo_indptr are all Optional[torch.Tensor] with None as the default.",
-      "sources": [
-        {
-          "file_path": "data/raw/vllm-0.10.1/vllm/attention/backends/rocm_aiter_mla.py",
-          "first_character_index": 1700,
-          "last_character_index": 2395
-        }
-      ],
-      "difficulty": "synthetic",
-      "is_valid": true
-    },
-    {
-      "question_id": "8cb284ad-ec64-4189-ad3a-dd1bcd05bc09",
-      "question": "What error is raised when full attention group ids and other attention group ids interleave in HybridKVCacheCoordinator?",
-      "answer": "A ValueError is raised with the message \"HybridKVCacheCoordinator assumes the full attention group ids and other attention group ids do not interleave, either full attention group ids are before other attention group ids or vice versa. This is for simplifying merging hit_blocks_full_attn and hit_blocks_other_attn to hit_blocks.\"",
-      "sources": [
-        {
-          "file_path": "data/raw/vllm-0.10.1/vllm/v1/core/kv_cache_coordinator.py",
-          "first_character_index": 12110,
-          "last_character_index": 12963
-        }
-      ],
-      "difficulty": "synthetic",
-      "is_valid": true
-    },
-    {
-      "question_id": "9ab959ff-efa6-4f66-b2f2-5514f61c82d0",
-      "question": "What is the shape and structure of the array returned by the KV cache mapping metadata computation function in TPUModelRunner?",
-      "answer": "The function returns a 2D numpy array of shape (total_block_len, 3), where each row contains three integers: kv_cache_start_index (starting index in the KV cache), new_kv_start_index (starting index in the new KV cache), and slice_len (length of the slice).",
-      "sources": [
-        {
-          "file_path": "data/raw/vllm-0.10.1/vllm/v1/worker/tpu_model_runner.py",
-          "first_character_index": 25321,
-          "last_character_index": 26354
-        }
-      ],
-      "difficulty": "synthetic",
-      "is_valid": true
-    },
-    {
-      "question_id": "f30cdb97-7bbd-469d-8cdf-3b5c50416007",
-      "question": "What is the default value of the z parameter in the selective_state_update function call in vLLM's mamba_mixer2.py?",
-      "answer": "The z parameter is set to None by default in the selective_state_update function call.",
-      "sources": [
-        {
-          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/layers/mamba/mamba_mixer2.py",
-          "first_character_index": 29885,
-          "last_character_index": 30632
-        }
-      ],
-      "difficulty": "synthetic",
-      "is_valid": true
-    },
-    {
-      "question_id": "c1da62cd-07b5-4f25-8556-c8b33774b4f4",
-      "question": "What block size divisibility requirement does HybridKVCacheCoordinator enforce when caching is enabled?",
-      "answer": "When caching is enabled, HybridKVCacheCoordinator requires that the block_size of other layers must be divisible by the block_size of full attention layers (other_block_size % full_attention_block_size == 0).",
-      "sources": [
-        {
-          "file_path": "data/raw/vllm-0.10.1/vllm/v1/core/kv_cache_coordinator.py",
-          "first_character_index": 11043,
-          "last_character_index": 12110
-        }
-      ],
-      "difficulty": "synthetic",
-      "is_valid": true
-    },
-    {
-      "question_id": "706af2a5-9d60-42db-be84-211f217e03f3",
-      "question": "What is the default value for min_dynamic_patch parameter in NemotronVL model initialization?",
-      "answer": "The default value for min_dynamic_patch is 1 when it is None.",
-      "sources": [
-        {
-          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/models/nemotron_vl.py",
-          "first_character_index": 6516,
-          "last_character_index": 7527
-        }
-      ],
-      "difficulty": "synthetic",
-      "is_valid": true
-    },
-    {
-      "question_id": "4830d85c-33a2-4cef-a1cc-9ccad3e8b51b",
-      "question": "What exception is raised when pixel_values has incorrect number of channels in InternS1VisionEmbeddings forward method?",
-      "answer": "A ValueError is raised with the message \"Make sure that the channel dimension of the pixel values match with the one set in the configuration.\" when the num_channels of pixel_values doesn't match self.num_channels.",
-      "sources": [
-        {
-          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/models/interns1_vit.py",
-          "first_character_index": 2042,
-          "last_character_index": 2682
-        }
-      ],
-      "difficulty": "synthetic",
-      "is_valid": true
-    },
-    {
-      "question_id": "937a3e70-2b84-4431-8cb3-08e01991710f",
-      "question": "What does the HunyuanA13BReasoningParser return when reasoning_content or response_content has zero length?",
-      "answer": "When reasoning_content or response_content has zero length, the HunyuanA13BReasoningParser sets them to None before returning the tuple.",
-      "sources": [
-        {
-          "file_path": "data/raw/vllm-0.10.1/vllm/reasoning/hunyuan_a13b_reasoning_parser.py",
-          "first_character_index": 3715,
-          "last_character_index": 4756
-        }
-      ],
-      "difficulty": "synthetic",
-      "is_valid": true
-    },
-    {
-      "question_id": "24caa63b-ddc4-4894-8da4-36d591ede268",
-      "question": "What are the input tensor shapes and types used in MiddleAllReduceRMSNormPattern's get_inputs method?",
-      "answer": "The get_inputs method in MiddleAllReduceRMSNormPattern creates three input tensors: mm_1, residual, and rms_norm_weights, all with shape [4, 4], using the instance's device and dtype attributes.",
-      "sources": [
-        {
-          "file_path": "data/raw/vllm-0.10.1/vllm/compilation/sequence_parallelism.py",
-          "first_character_index": 5871,
-          "last_character_index": 6442
-        }
-      ],
-      "difficulty": "synthetic",
-      "is_valid": true
-    },
-    {
-      "question_id": "c593f6af-5d7c-472c-91f1-39020982d9d4",
-      "question": "What are all the registered KV connector names in vLLM's KVConnectorFactory?",
-      "answer": "The registered KV connector names are: \"SharedStorageConnector\", \"P2pNcclConnector\", \"LMCacheConnectorV1\", \"NixlConnector\", and \"MultiConnector\".",
-      "sources": [
-        {
-          "file_path": "data/raw/vllm-0.10.1/vllm/distributed/kv_transfer/kv_connector/factory.py",
-          "first_character_index": 2969,
-          "last_character_index": 3947
-        }
-      ],
-      "difficulty": "synthetic",
-      "is_valid": true
-    },
-    {
-      "question_id": "926b7602-3c5a-48fc-9f25-54eb00d78f0d",
-      "question": "What is the default value of the kv_states parameter in HunYuanModel's forward method?",
-      "answer": "The default value of the kv_states parameter is None, as specified in the type hint `kv_states: Optional[tuple[torch.Tensor]] = None`.",
-      "sources": [
-        {
-          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/models/hunyuan_v1.py",
-          "first_character_index": 20779,
-          "last_character_index": 21753
-        }
-      ],
-      "difficulty": "synthetic",
-      "is_valid": true
-    },
-    {
-      "question_id": "794540e4-c04d-4085-9dac-baf3daa46e77",
-      "question": "What is the default value for mlp_bias in ExaoneGatedMLP initialization?",
-      "answer": "The default value for mlp_bias is False, as specified in the getattr call: `getattr(config, \"mlp_bias\", False)`.",
-      "sources": [
-        {
-          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/models/exaone.py",
-          "first_character_index": 9739,
-          "last_character_index": 10720
-        }
-      ],
-      "difficulty": "synthetic",
-      "is_valid": true
-    },
-    {
-      "question_id": "9495e881-8b94-4f72-8273-93f5b6ddd335",
-      "question": "What happens when depths parameter is passed as a string in OvisConfig?",
-      "answer": "When depths is passed as a string, it gets converted to a list of integers by splitting on the '|' character and converting each part to an integer using `[int(x) for x in depths.split('|')]`.",
-      "sources": [
-        {
-          "file_path": "data/raw/vllm-0.10.1/vllm/transformers_utils/configs/ovis.py",
-          "first_character_index": 3435,
-          "last_character_index": 4523
-        }
-      ],
-      "difficulty": "synthetic",
-      "is_valid": true
-    },
-    {
-      "question_id": "56027a35-434a-4c25-9e4d-7964096500c7",
-      "question": "What hyperparameters must be shared across all layers in vLLM's FlashInfer backend according to infer_global_hyperparameters?",
-      "answer": "The FlashInfer backend requires all layers to share the same values for three hyperparameters: `window_left`, `logits_soft_cap`, and `sm_scale`.",
-      "sources": [
-        {
-          "file_path": "data/raw/vllm-0.10.1/vllm/v1/attention/backends/utils.py",
-          "first_character_index": 11063,
-          "last_character_index": 11792
-        }
-      ],
-      "difficulty": "synthetic",
-      "is_valid": true
-    },
-    {
-      "question_id": "495d3729-74d3-4263-b7e6-89dbdca55574",
-      "question": "What is the return type annotation for the _apply_matches function in vLLM's multimodal processing module?",
-      "answer": "The _apply_matches function returns `list[_S]`, where `_S` is a type variable representing the same type as the input prompt parameter.",
-      "sources": [
-        {
-          "file_path": "data/raw/vllm-0.10.1/vllm/multimodal/processing.py",
-          "first_character_index": 20992,
-          "last_character_index": 21388
-        }
-      ],
-      "difficulty": "synthetic",
-      "is_valid": true
-    },
-    {
-      "question_id": "9f1db215-19ff-4475-bdd5-dd7caf6bf807",
-      "question": "What are the default percentiles calculated for ITL and E2EL metrics in vLLM's serve benchmark?",
-      "answer": "The code references `selected_percentiles` to calculate percentiles for both inter-token latency (ITL) and end-to-end latency (E2EL) metrics, but the specific default values are not visible in this code snippet as `selected_percentiles` is defined elsewhere in the function.",
-      "sources": [
-        {
-          "file_path": "data/raw/vllm-0.10.1/vllm/benchmarks/serve.py",
-          "first_character_index": 12209,
-          "last_character_index": 12657
-        }
-      ],
-      "difficulty": "synthetic",
-      "is_valid": true
-    },
-    {
-      "question_id": "1d220c05-3d71-4af7-95f8-fca998bade77",
-      "question": "What happens when min_dynamic_patch is None in InternVL's initialization?",
-      "answer": "When min_dynamic_patch is None, it gets assigned the value from config.min_dynamic_patch, and then an assertion ensures it's an integer type.",
+      "question_id": "3a7d969c-310c-42c4-be83-978d1dadf831",
+      "question": "What shape does image_embeds get reshaped to when there's only one image in the InternVL model's image processing?",
+      "answer": "When there's only one image (len(num_patches) == 1), image_embeds is reshaped to (-1, self.config.text_config.hidden_size) using the view() method.",
       "sources": [
         {
           "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/models/internvl.py",
-          "first_character_index": 10569,
-          "last_character_index": 11577
+          "first_character_index": 44626,
+          "last_character_index": 45545
         }
       ],
       "difficulty": "synthetic",
       "is_valid": true
     },
     {
-      "question_id": "fd5cc0f3-ab99-4dcd-8c00-78459828605a",
-      "question": "What is the default value of _is_remote_reader in vLLM's shared memory broadcast implementation?",
-      "answer": "The default value of _is_remote_reader is False, as it's explicitly set to False during initialization with the comment \"rank does not matter for remote readers\".",
+      "question_id": "c7d662bf-045b-4657-9ddc-94edcbfee057",
+      "question": "What is the default value for sparse_attention_threshold in vLLM's dual chunk flash attention configuration?",
+      "answer": "The default value for sparse_attention_threshold is 32768, as specified in the dual_chunk_attention_config.get() call.",
       "sources": [
         {
-          "file_path": "data/raw/vllm-0.10.1/vllm/distributed/device_communicators/shm_broadcast.py",
-          "first_character_index": 11781,
-          "last_character_index": 12407
+          "file_path": "data/raw/vllm-0.10.1/vllm/attention/backends/dual_chunk_flash_attn.py",
+          "first_character_index": 13868,
+          "last_character_index": 14729
         }
       ],
       "difficulty": "synthetic",
       "is_valid": true
     },
     {
-      "question_id": "a179e20d-14e2-4d73-8cb1-74b1145437e3",
-      "question": "What are the default values for alpha and limit parameters in vLLM's SwiGLUOAI activation layer?",
-      "answer": "The default values are alpha=1.702 and limit=7.0 in the SwiGLUOAI class __init__ method.",
+      "question_id": "72870050-3ba1-4c17-a523-e5b0ae13a7c1",
+      "question": "What happens when num_uncached_new_tokens is 0 and num_cached_new_tokens is greater than 0 in vLLM's scheduler?",
+      "answer": "When num_uncached_new_tokens is 0 and num_cached_new_tokens is greater than 0, the scheduler sets num_uncached_new_tokens to 1 and decreases num_cached_new_tokens by 1. This ensures at least 1 uncached token is scheduled for fully cached hit sequences, as the last token needs to be recomputed.",
       "sources": [
         {
-          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/layers/activation.py",
-          "first_character_index": 9077,
-          "last_character_index": 10030
+          "file_path": "data/raw/vllm-0.10.1/vllm/core/scheduler.py",
+          "first_character_index": 85394,
+          "last_character_index": 86394
         }
       ],
       "difficulty": "synthetic",
       "is_valid": true
     },
     {
-      "question_id": "b6c6a88c-ffc7-486a-a0c7-89ab38cc8e18",
-      "question": "What's the default value of the image_mode parameter in vLLM's fetch_video_async method?",
-      "answer": "The default value of the image_mode parameter in fetch_video_async is \"RGB\".",
+      "question_id": "679cdc04-7ab7-4315-ae88-9031eb867800",
+      "question": "What does the remove_adapter function in vLLM's adapter_commons.utils return when the adapter_id is not found in registered_adapters?",
+      "answer": "The remove_adapter function returns False when the adapter_id is not found in registered_adapters, because dict.pop() returns None for missing keys, and bool(None) evaluates to False.",
       "sources": [
         {
-          "file_path": "data/raw/vllm-0.10.1/vllm/multimodal/utils.py",
-          "first_character_index": 9025,
-          "last_character_index": 10000
+          "file_path": "data/raw/vllm-0.10.1/vllm/adapter_commons/utils.py",
+          "first_character_index": 852,
+          "last_character_index": 1858
         }
       ],
       "difficulty": "synthetic",
       "is_valid": true
     },
     {
-      "question_id": "9d2dd3eb-e569-46ea-a9d5-dea4bb6055e6",
-      "question": "What happens if you try to call patch_tensor_parallel_group when the tensor parallel state is already patched?",
-      "answer": "The function raises an AssertionError with the message \"Should not call when it's already patched\" because it checks `assert not _TP_STATE_PATCHED` at the beginning.",
+      "question_id": "9759941c-1d9e-4410-a356-2b9b6338dab6",
+      "question": "What is the default value for VLLM_LOG_STATS_INTERVAL environment variable in vLLM?",
+      "answer": "The default value for VLLM_LOG_STATS_INTERVAL is 10.0 seconds. If the environment variable is not set or if the provided value is not greater than 0, it defaults to 10.",
       "sources": [
         {
-          "file_path": "data/raw/vllm-0.10.1/vllm/distributed/parallel_state.py",
-          "first_character_index": 47759,
-          "last_character_index": 48757
+          "file_path": "data/raw/vllm-0.10.1/vllm/envs.py",
+          "first_character_index": 17025,
+          "last_character_index": 18112
         }
       ],
       "difficulty": "synthetic",
       "is_valid": true
     },
     {
-      "question_id": "f518d56b-911f-45c8-8392-cfe35cc49704",
-      "question": "What does the MessageQueue.create_from_handle method return after calling wait_until_ready in vLLM's shared memory broadcast implementation?",
-      "answer": "The MessageQueue.create_from_handle method returns a buffer_io object that implements message queue functionality for inter-process communication, and after calling wait_until_ready() on it, the method returns this buffer_io object ready for use.",
+      "question_id": "94210b5f-0cc5-48e3-a72e-16398a7187b5",
+      "question": "What activation does EmbeddingPoolerHead use by default?",
+      "answer": "EmbeddingPoolerHead uses PoolerNormalize() as its default activation in the constructor.",
       "sources": [
         {
-          "file_path": "data/raw/vllm-0.10.1/vllm/distributed/device_communicators/shm_broadcast.py",
-          "first_character_index": 24436,
-          "last_character_index": 24959
+          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/layers/pooler.py",
+          "first_character_index": 13619,
+          "last_character_index": 14360
         }
       ],
       "difficulty": "synthetic",
       "is_valid": true
     },
     {
-      "question_id": "2e74c1a5-6081-40e2-9049-a03ef68ee261",
-      "question": "What happens when cudagraph_capture_sizes is already set in vLLM's init_with_cudagraph_sizes method?",
-      "answer": "When cudagraph_capture_sizes is already set, the method de-duplicates the existing sizes using `list(set(self.cudagraph_capture_sizes))` and logs a message if duplicates were found, indicating that the sizes specified by the model runner are overridden by the config's deduplicated sizes.",
+      "question_id": "2ecd9109-3c84-4513-8e9e-abc5af0cbdaf",
+      "question": "What is the return type of the _digest_histogram function in vLLM's metrics reader module?",
+      "answer": "The _digest_histogram function returns a list of tuples, where each tuple contains four elements: a dictionary with string keys and string values, a dictionary with string keys and integer values, an integer, and a float. The type annotation is `list[tuple[dict[str, str], dict[str, int], int, float]]`.",
       "sources": [
         {
-          "file_path": "data/raw/vllm-0.10.1/vllm/config/compilation.py",
-          "first_character_index": 20971,
-          "last_character_index": 21816
+          "file_path": "data/raw/vllm-0.10.1/vllm/v1/metrics/reader.py",
+          "first_character_index": 5207,
+          "last_character_index": 6237
         }
       ],
       "difficulty": "synthetic",
       "is_valid": true
     },
     {
-      "question_id": "e9157a40-4465-4de7-bd4d-033b4c173493",
-      "question": "What is the requires_grad value set for parameters in GPTQMarlin24's process_weights_after_loading method?",
-      "answer": "All parameters (B_24, s, B_meta, and workspace) are set with requires_grad=False in the process_weights_after_loading method.",
+      "question_id": "a19b4fa6-02f5-444e-9ff7-85faa9c839f8",
+      "question": "What is the default image format used in the encode_base64 method of vLLM's image processing?",
+      "answer": "The default value of the image_format parameter in the encode_base64 method is \"JPEG\".",
       "sources": [
         {
-          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/layers/quantization/gptq_marlin_24.py",
-          "first_character_index": 9289,
-          "last_character_index": 10172
+          "file_path": "data/raw/vllm-0.10.1/vllm/multimodal/image.py",
+          "first_character_index": 3424,
+          "last_character_index": 3796
         }
       ],
       "difficulty": "synthetic",
       "is_valid": true
     },
     {
-      "question_id": "dc9be3c4-dbfd-4384-8cd1-ce3f37b0ac2e",
-      "question": "What happens when encoder_inputs is None in the encoder_seq creation in LLMEngine?",
-      "answer": "When encoder_inputs is None, encoder_seq is set to None rather than creating a Sequence object.",
+      "question_id": "00bc8e7c-1b30-41c7-9066-4399838c6391",
+      "question": "What exception does _PlaceholderModuleAttr raise in its __getattr__ method?",
+      "answer": "_PlaceholderModuleAttr raises an AssertionError with the message \"PlaceholderModule should not be used when the original module can be imported\" in its __getattr__ method.",
       "sources": [
         {
-          "file_path": "data/raw/vllm-0.10.1/vllm/engine/llm_engine.py",
-          "first_character_index": 23611,
-          "last_character_index": 23832
+          "file_path": "data/raw/vllm-0.10.1/vllm/utils/__init__.py",
+          "first_character_index": 83778,
+          "last_character_index": 84580
         }
       ],
       "difficulty": "synthetic",
       "is_valid": true
     },
     {
-      "question_id": "b0fa5524-77d7-4288-8967-f606f32d9066",
-      "question": "What assertion is made about vocab_size and tp_size when loading fairseq2 LLaMA embedding weights?",
-      "answer": "The code asserts that `loaded_weight.shape[dim] * self.tp_size == self.config.vocab_size` with the message \"vocab_size should be divisible by tp_size.\" This ensures that the vocabulary size is evenly divisible by the tensor parallel size when embedding weights are being loaded.",
+      "question_id": "fbc7d854-686c-4e30-bb06-745f86e1768c",
+      "question": "When does the xformers attention backend skip reshaping and caching input keys and values?",
+      "answer": "The xformers attention backend skips reshaping and caching input keys and values when `self.kv_sharing_target_layer_name is None` evaluates to False, meaning when KV cache is being shared with an earlier attention layer.",
       "sources": [
         {
-          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/models/fairseq2_llama.py",
-          "first_character_index": 5507,
-          "last_character_index": 6527
+          "file_path": "data/raw/vllm-0.10.1/vllm/v1/attention/backends/xformers.py",
+          "first_character_index": 12357,
+          "last_character_index": 13392
         }
       ],
       "difficulty": "synthetic",
       "is_valid": true
     },
     {
-      "question_id": "67336e58-c7ca-4ea4-a6ac-4b976ab3f1e8",
-      "question": "What is the default max_threads value used when creating the GrammarCompiler in vLLM's XGrammar backend?",
-      "answer": "The default max_threads value is 8 when creating the xgr.GrammarCompiler in the XGrammar backend.",
+      "question_id": "51d0dd0a-6633-4f2e-a9d8-519c720e3b6d",
+      "question": "What is the return type of the _get_ranks function in vLLM's sampler module?",
+      "answer": "The _get_ranks function returns a torch.Tensor - specifically a 1D tensor of shape (N,) where N is the number of tokens, with each element representing the rank of the chosen token in the input logprob tensor.",
       "sources": [
         {
-          "file_path": "data/raw/vllm-0.10.1/vllm/v1/structured_output/backend_xgrammar.py",
-          "first_character_index": 3143,
-          "last_character_index": 3580
+          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/layers/sampler.py",
+          "first_character_index": 29445,
+          "last_character_index": 30436
         }
       ],
       "difficulty": "synthetic",
       "is_valid": true
     },
     {
-      "question_id": "e10b9511-a69a-4206-bef4-eaa7f7159090",
-      "question": "What does the usage property return in vLLM's KV cache manager?",
-      "answer": "The usage property returns a float representing the KV cache usage between 0.0 and 1.0, obtained by calling self.block_pool.get_usage().",
+      "question_id": "09fcfefe-9859-4ce5-b2fb-cfe019fb9bb1",
+      "question": "What is the default value of the VLLM_ROCM_USE_AITER_MHA environment variable in vLLM?",
+      "answer": "The default value is \"True\". When the environment variable is not set, it defaults to \"True\" and the lambda function evaluates it as enabled.",
       "sources": [
         {
-          "file_path": "data/raw/vllm-0.10.1/vllm/v1/core/kv_cache_manager.py",
-          "first_character_index": 3749,
-          "last_character_index": 4566
+          "file_path": "data/raw/vllm-0.10.1/vllm/envs.py",
+          "first_character_index": 31435,
+          "last_character_index": 32426
         }
       ],
       "difficulty": "synthetic",
       "is_valid": true
     },
     {
-      "question_id": "5e9ccc6d-8cc5-4579-b891-8fb40b40012a",
-      "question": "What is the default value of the stream parameter in vLLM's OpenAI protocol translation parameters?",
+      "question_id": "2b64ff55-8499-414c-b3f8-8b7a27eedb38",
+      "question": "What are the supported quantization data types in vLLM's neuron_quant module?",
+      "answer": "The supported quantization data types are 's8' and 'f8e4m3fn', as defined in the SUPPORTED_QUANT_DTYPE_LIST constant.",
+      "sources": [
+        {
+          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/layers/quantization/neuron_quant.py",
+          "first_character_index": 0,
+          "last_character_index": 523
+        }
+      ],
+      "difficulty": "synthetic",
+      "is_valid": true
+    },
+    {
+      "question_id": "eb669e1a-613f-4df5-85f0-8a95a3da147a",
+      "question": "What is the default value of the prefix parameter in MiniMaxText01ForCausalLM's __init__ method?",
+      "answer": "The default value of the prefix parameter in MiniMaxText01ForCausalLM's __init__ method is an empty string (\"\").",
+      "sources": [
+        {
+          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/models/minimax_text_01.py",
+          "first_character_index": 44250,
+          "last_character_index": 45288
+        }
+      ],
+      "difficulty": "synthetic",
+      "is_valid": true
+    },
+    {
+      "question_id": "c4719e12-9d08-42c7-b245-d9f379fc921b",
+      "question": "What are the different types of handshakes performed during vLLM engine startup based on data parallelism configuration?",
+      "answer": "For DP=1 or offline mode, a single handshake is performed with the colocated front-end process. For DP>1 with internal load-balancing, a handshake occurs with the shared front-end process on a potentially different node. For DP>1 with external or hybrid load-balancing, two handshakes are performed: one with the rank 0 front-end process to retrieve DP Coordinator ZMQ addresses and DP process group address, and another with the colocated front-end process to retrieve client input/output socket addresses (except for rank 0 and colocated engines which skip the second handshake).",
+      "sources": [
+        {
+          "file_path": "data/raw/vllm-0.10.1/vllm/v1/engine/core.py",
+          "first_character_index": 23272,
+          "last_character_index": 24292
+        }
+      ],
+      "difficulty": "synthetic",
+      "is_valid": true
+    },
+    {
+      "question_id": "d260be95-8d36-46da-a6f1-13bac87bbb5b",
+      "question": "What are the default values of use_cuda_graph and cascade_attn_enabled in vLLM's CPUModelRunner?",
+      "answer": "Both use_cuda_graph and cascade_attn_enabled are set to False in the CPUModelRunner.__init__ method.",
+      "sources": [
+        {
+          "file_path": "data/raw/vllm-0.10.1/vllm/v1/worker/cpu_model_runner.py",
+          "first_character_index": 591,
+          "last_character_index": 1077
+        }
+      ],
+      "difficulty": "synthetic",
+      "is_valid": true
+    },
+    {
+      "question_id": "ddde65f5-4049-4424-a375-30681c26cec5",
+      "question": "What does vLLM return when custom logits processors are requested on TPU platform?",
+      "answer": "An empty list `[]`. The `_load_custom_logitsprocs` function returns an empty list when running on TPU platform because vLLM V1 on TPU does not support custom logits processors.",
+      "sources": [
+        {
+          "file_path": "data/raw/vllm-0.10.1/vllm/v1/sample/logits_processor/__init__.py",
+          "first_character_index": 4792,
+          "last_character_index": 5692
+        }
+      ],
+      "difficulty": "synthetic",
+      "is_valid": true
+    },
+    {
+      "question_id": "7d4b88b5-6927-4102-b15b-756e25a8a348",
+      "question": "What is the default value of enable_kv_scales_calculation when creating ROCmFlashAttentionMetadata for cached decode metadata?",
+      "answer": "The enable_kv_scales_calculation parameter is set to True when creating the _cached_decode_metadata ROCmFlashAttentionMetadata instance.",
+      "sources": [
+        {
+          "file_path": "data/raw/vllm-0.10.1/vllm/attention/backends/rocm_flash_attn.py",
+          "first_character_index": 8919,
+          "last_character_index": 10053
+        }
+      ],
+      "difficulty": "synthetic",
+      "is_valid": true
+    },
+    {
+      "question_id": "cbff93d4-08d7-4636-a2bb-234ffbce86a8",
+      "question": "What is the return type of the _get_patch_repl method in vLLM's step3_vl model?",
+      "answer": "The _get_patch_repl method returns a tuple containing a string and a list of integers: `tuple[str, list[int]]`.",
+      "sources": [
+        {
+          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/models/step3_vl.py",
+          "first_character_index": 12814,
+          "last_character_index": 13665
+        }
+      ],
+      "difficulty": "synthetic",
+      "is_valid": true
+    },
+    {
+      "question_id": "7dc580d4-8202-40e0-bc92-f044d89cc23d",
+      "question": "What is the default type hint for the request_handling_thread attribute in SimpleBuffer's __init__ method?",
+      "answer": "The request_handling_thread attribute is type hinted as Optional[threading.Thread] and defaults to None.",
+      "sources": [
+        {
+          "file_path": "data/raw/vllm-0.10.1/vllm/distributed/kv_transfer/kv_lookup_buffer/simple_buffer.py",
+          "first_character_index": 832,
+          "last_character_index": 1793
+        }
+      ],
+      "difficulty": "synthetic",
+      "is_valid": true
+    },
+    {
+      "question_id": "a8cf16d1-b44b-474b-b137-f576c8d2b410",
+      "question": "Which device does vLLM's CpuGpuBlockAllocator use for copy-on-write operations and prefix caching?",
+      "answer": "Both copy-on-write operations and prefix caching are only supported on GPU device (Device.GPU) in the CpuGpuBlockAllocator class.",
+      "sources": [
+        {
+          "file_path": "data/raw/vllm-0.10.1/vllm/core/block/cpu_gpu_block_allocator.py",
+          "first_character_index": 12236,
+          "last_character_index": 13023
+        }
+      ],
+      "difficulty": "synthetic",
+      "is_valid": true
+    },
+    {
+      "question_id": "da6028b7-45d8-4747-8a91-a0fcf4144e27",
+      "question": "Which hidden_act values trigger the use of BertWithRopeGatedMLP instead of BertWithRopeMLP in vLLM's BERT with RoPE model?",
+      "answer": "The hidden_act values \"silu\" and \"geglu\" trigger the use of BertWithRopeGatedMLP, while all other hidden_act values use the standard BertWithRopeMLP.",
+      "sources": [
+        {
+          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/models/bert_with_rope.py",
+          "first_character_index": 13704,
+          "last_character_index": 14694
+        }
+      ],
+      "difficulty": "synthetic",
+      "is_valid": true
+    },
+    {
+      "question_id": "d80b2f0c-17cd-4626-bd55-457690cd8608",
+      "question": "What types can the base_layer parameter accept in the LoRA layers __init__ method?",
+      "answer": "The base_layer parameter accepts a Union of MergedColumnParallelLinear or QKVParallelLinear types.",
+      "sources": [
+        {
+          "file_path": "data/raw/vllm-0.10.1/vllm/lora/layers.py",
+          "first_character_index": 22559,
+          "last_character_index": 23491
+        }
+      ],
+      "difficulty": "synthetic",
+      "is_valid": true
+    },
+    {
+      "question_id": "03adf12e-e42c-419b-bcb7-e49802f88d32",
+      "question": "What is the default value of the eps parameter in vLLM's RMSNorm class?",
+      "answer": "The default value of the eps parameter in RMSNorm is 1e-6.",
+      "sources": [
+        {
+          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/layers/layernorm.py",
+          "first_character_index": 2388,
+          "last_character_index": 3361
+        }
+      ],
+      "difficulty": "synthetic",
+      "is_valid": true
+    },
+    {
+      "question_id": "c56c28ac-9417-4b72-ad45-07a3b499cb43",
+      "question": "What is the default value of the bias parameter in CompressedTensorsLinearMethod's apply method?",
+      "answer": "The default value of the bias parameter in CompressedTensorsLinearMethod's apply method is None.",
+      "sources": [
+        {
+          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/layers/quantization/compressed_tensors/compressed_tensors.py",
+          "first_character_index": 30625,
+          "last_character_index": 31614
+        }
+      ],
+      "difficulty": "synthetic",
+      "is_valid": true
+    },
+    {
+      "question_id": "0a7d0972-098a-4343-9951-8dd34acf3085",
+      "question": "What error is raised when image_embeds is not a torch.Tensor in LlavaOnevision?",
+      "answer": "A ValueError is raised with the message \"Incorrect type of image embeds. Got type: {type(image_embeds)}\" when image_embeds is not a torch.Tensor.",
+      "sources": [
+        {
+          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/models/llava_onevision.py",
+          "first_character_index": 19825,
+          "last_character_index": 20274
+        }
+      ],
+      "difficulty": "synthetic",
+      "is_valid": true
+    },
+    {
+      "question_id": "6bd247ef-0844-43d0-ae57-6cb241ea627d",
+      "question": "What happens when cache_dtype is set to \"auto\" in vLLM's cache configuration?",
+      "answer": "When cache_dtype is set to \"auto\", the _verify_cache_dtype method simply passes without any validation or logging, allowing the system to automatically determine the appropriate cache data type.",
+      "sources": [
+        {
+          "file_path": "data/raw/vllm-0.10.1/vllm/config/cache.py",
+          "first_character_index": 7941,
+          "last_character_index": 8461
+        }
+      ],
+      "difficulty": "synthetic",
+      "is_valid": true
+    },
+    {
+      "question_id": "5cb90304-8647-456c-82e6-d796b8be1a40",
+      "question": "What is the default value of vocab_size in BaseVisualTokenizerConfig?",
+      "answer": "The default value of vocab_size in BaseVisualTokenizerConfig is 16384.",
+      "sources": [
+        {
+          "file_path": "data/raw/vllm-0.10.1/vllm/transformers_utils/configs/ovis.py",
+          "first_character_index": 2976,
+          "last_character_index": 3435
+        }
+      ],
+      "difficulty": "synthetic",
+      "is_valid": true
+    },
+    {
+      "question_id": "416e6de3-ce90-460d-a8cc-398a9967c165",
+      "question": "What metrics are included in the JSON output when using the output_json parameter in vLLM's throughput benchmark?",
+      "answer": "The JSON output includes 5 metrics: elapsed_time, num_requests, total_num_tokens, requests_per_second (calculated as num_requests / elapsed_time), and tokens_per_second (calculated as total_num_tokens / elapsed_time).",
+      "sources": [
+        {
+          "file_path": "data/raw/vllm-0.10.1/vllm/benchmarks/throughput.py",
+          "first_character_index": 26291,
+          "last_character_index": 26755
+        }
+      ],
+      "difficulty": "synthetic",
+      "is_valid": true
+    },
+    {
+      "question_id": "d6b042a4-5439-462e-a6b1-ba66495c2781",
+      "question": "What PyTorch version is required for the ProcessGroup.shutdown() method in vLLM's distributed utils?",
+      "answer": "PyTorch version 2.7 or newer is required. For older versions, vLLM falls back to using torch.distributed.distributed_c10d._shutdown_backend() instead.",
+      "sources": [
+        {
+          "file_path": "data/raw/vllm-0.10.1/vllm/distributed/utils.py",
+          "first_character_index": 20336,
+          "last_character_index": 21012
+        }
+      ],
+      "difficulty": "synthetic",
+      "is_valid": true
+    },
+    {
+      "question_id": "9b1ac6ff-a57d-4142-b1a5-2e30526ca0dd",
+      "question": "What are the default values for the optional parameters in OAIAttention's __init__ method?",
+      "answer": "In OAIAttention's __init__ method, the default values are: quant_config=None, cache_config=None, and prefix=\"\" (empty string).",
+      "sources": [
+        {
+          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/models/gpt_oss.py",
+          "first_character_index": 975,
+          "last_character_index": 1673
+        }
+      ],
+      "difficulty": "synthetic",
+      "is_valid": true
+    },
+    {
+      "question_id": "e4216374-c12f-4f56-a6f6-0edd051798ba",
+      "question": "What is the default value for the axis parameter in the swap_every_two_rows function in vLLM's mxfp4 quantization layer?",
+      "answer": "The default value for the axis parameter in swap_every_two_rows is -1.",
+      "sources": [
+        {
+          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/layers/quantization/mxfp4.py",
+          "first_character_index": 12878,
+          "last_character_index": 14009
+        }
+      ],
+      "difficulty": "synthetic",
+      "is_valid": true
+    },
+    {
+      "question_id": "5d89ffe4-2a21-484e-bbe5-a5f3f743e4ca",
+      "question": "What is the default value of the stream parameter in vLLM's OpenAI protocol transcription request?",
       "answer": "The default value of the `stream` parameter is `False`.",
       "sources": [
         {
           "file_path": "data/raw/vllm-0.10.1/vllm/entrypoints/openai/protocol.py",
-          "first_character_index": 86493,
-          "last_character_index": 87528
+          "first_character_index": 77582,
+          "last_character_index": 78434
         }
       ],
       "difficulty": "synthetic",
       "is_valid": true
     },
     {
-      "question_id": "63554d9e-17e8-478c-b29a-4f3b013c7e91",
-      "question": "What is the default value for the multimodal_embeddings parameter in the get_input_embeddings method of the Molmo model?",
-      "answer": "The default value for the multimodal_embeddings parameter in the get_input_embeddings method is None.",
+      "question_id": "57e9d3cf-694e-4892-b602-34fd04a5b2de",
+      "question": "What is the default value of the layer_names parameter in vLLM's get_layers_from_vllm_config function?",
+      "answer": "The default value of the layer_names parameter is None. When None is passed, the function automatically sets it to all keys from vllm_config.compilation_config.static_forward_context.",
       "sources": [
         {
-          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/models/molmo.py",
-          "first_character_index": 51659,
-          "last_character_index": 52651
+          "file_path": "data/raw/vllm-0.10.1/vllm/config/__init__.py",
+          "first_character_index": 170356,
+          "last_character_index": 171129
         }
       ],
       "difficulty": "synthetic",
       "is_valid": true
     },
     {
-      "question_id": "409b78bd-dafb-46b1-b453-3d16a1ae058b",
-      "question": "What are the supported bit values for W4A16Sparse24 quantization in vLLM's compressed tensors?",
-      "answer": "The supported bit values for W4A16Sparse24 quantization are defined in the `W4A16SPARSE24_SUPPORTED_BITS` constant, and the code checks if `weight_quant.num_bits` is in this set when using the marlin_24 compression format.",
+      "question_id": "c4e15fdc-afc8-4a32-bda9-0cbe0d5eb16f",
+      "question": "What are the supported unpadded head dimensions in vLLM's Triton flash attention implementation?",
+      "answer": "The supported unpadded head dimensions are {32, 64, 128, 256}, which are powers of 2 that are greater than or equal to 32.",
       "sources": [
         {
-          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/layers/quantization/compressed_tensors/compressed_tensors.py",
-          "first_character_index": 18463,
-          "last_character_index": 19405
+          "file_path": "data/raw/vllm-0.10.1/vllm/attention/ops/triton_flash_attention.py",
+          "first_character_index": 28804,
+          "last_character_index": 29766
         }
       ],
       "difficulty": "synthetic",
       "is_valid": true
     },
     {
-      "question_id": "d7e4baa5-3106-4de4-b164-4de3211de137",
-      "question": "What class does TritonScaledMMLinearKernel inherit from in vLLM's quantization kernels?",
-      "answer": "TritonScaledMMLinearKernel inherits from CutlassScaledMMLinearKernel.",
+      "question_id": "cb029768-8ff0-43dd-b825-c39906930e62",
+      "question": "What string is appended to vllm_factors when lora_config is None in vLLM's configuration hash computation?",
+      "answer": "The string \"None\" is appended to vllm_factors when lora_config is None.",
       "sources": [
         {
-          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/layers/quantization/kernels/scaled_mm/triton.py",
-          "first_character_index": 0,
-          "last_character_index": 375
+          "file_path": "data/raw/vllm-0.10.1/vllm/config/__init__.py",
+          "first_character_index": 143311,
+          "last_character_index": 144325
         }
       ],
       "difficulty": "synthetic",
       "is_valid": true
     },
     {
-      "question_id": "67acae76-ee3b-46c1-a287-044c71fc78ac",
-      "question": "What quantization methods are supported for Mixtral models in vLLM?",
-      "answer": "The supported quantization methods for Mixtral models are: \"fp8\", \"compressed-tensors\", \"gptq_marlin\", \"awq_marlin\", \"quark\", and \"bitsandbytes\". If any other quantization method is used with MixtralForCausalLM, it gets converted to QuantMixtralForCausalLM instead.",
+      "question_id": "ac525188-7b79-4b3e-a5d7-00d27ba4701a",
+      "question": "What type value is used for tool calls in vLLM's Hunyuan A13B tool parser DeltaToolCall?",
+      "answer": "The type value is \"function\" for DeltaToolCall objects created in the Hunyuan A13B tool parser.",
       "sources": [
         {
-          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/model_loader/utils.py",
-          "first_character_index": 6955,
-          "last_character_index": 7735
+          "file_path": "data/raw/vllm-0.10.1/vllm/entrypoints/openai/tool_parsers/hunyuan_a13b_tool_parser.py",
+          "first_character_index": 10223,
+          "last_character_index": 11427
         }
       ],
       "difficulty": "synthetic",
       "is_valid": true
     },
     {
-      "question_id": "c544d846-d47c-4254-9ff4-a79467b234ce",
-      "question": "How many bytes are allocated for the internal field in ncclUniqueId structure in vLLM's PyNCCL wrapper?",
-      "answer": "The internal field in ncclUniqueId structure is allocated 128 bytes, defined as `ctypes.c_byte * 128`.",
+      "question_id": "96549d07-57ac-44eb-9a8f-a55dbaf8092e",
+      "question": "What are the default values for minClockMHz and maxClockMHz parameters in nvmlDeviceGetMinMaxClockOfPState?",
+      "answer": "Both minClockMHz and maxClockMHz have default values of c_uint(), which creates empty c_uint instances.",
       "sources": [
         {
-          "file_path": "data/raw/vllm-0.10.1/vllm/distributed/device_communicators/pynccl_wrapper.py",
-          "first_character_index": 985,
-          "last_character_index": 2019
+          "file_path": "data/raw/vllm-0.10.1/vllm/third_party/pynvml.py",
+          "first_character_index": 203412,
+          "last_character_index": 204358
         }
       ],
       "difficulty": "synthetic",
       "is_valid": true
     },
     {
-      "question_id": "16deace0-4e51-4c3d-8f04-ffeadc97a2c3",
-      "question": "What is the default value of pp_locks in RayDistributedExecutor?",
-      "answer": "The default value of pp_locks in RayDistributedExecutor is None, with type hint Optional[List[asyncio.Lock]].",
+      "question_id": "2685439e-9408-436c-be53-693ef37679de",
+      "question": "What CUDAGraphMode value does vLLM set when CUDA graphs are not supported on XPU?",
+      "answer": "CUDAGraphMode.NONE - vLLM automatically disables CUDA graphs on XPU platforms by setting compilation_config.cudagraph_mode to CUDAGraphMode.NONE.",
       "sources": [
         {
-          "file_path": "data/raw/vllm-0.10.1/vllm/executor/ray_distributed_executor.py",
-          "first_character_index": 4258,
-          "last_character_index": 4978
+          "file_path": "data/raw/vllm-0.10.1/vllm/platforms/xpu.py",
+          "first_character_index": 3980,
+          "last_character_index": 4619
         }
       ],
       "difficulty": "synthetic",
       "is_valid": true
     },
     {
-      "question_id": "12f7ab0a-fce8-4891-a6ed-9b402171b591",
-      "question": "What does the extract_tool_calls method in MistralToolParser return when the bot_token is not present in the model output?",
-      "answer": "It returns an ExtractedToolCallInformation object with tools_called=False, tool_calls=[] (empty list), and content=model_output (the original model output).",
+      "question_id": "ba3be45c-5a73-4c3a-a4c9-4d2ab2e55c08",
+      "question": "What is the default value of the device parameter in LoRAModel.from_local_checkpoint?",
+      "answer": "The default value of the device parameter in LoRAModel.from_local_checkpoint is \"cuda\".",
       "sources": [
         {
-          "file_path": "data/raw/vllm-0.10.1/vllm/entrypoints/openai/tool_parsers/mistral_tool_parser.py",
-          "first_character_index": 4039,
-          "last_character_index": 4873
+          "file_path": "data/raw/vllm-0.10.1/vllm/lora/models.py",
+          "first_character_index": 7197,
+          "last_character_index": 7849
         }
       ],
       "difficulty": "synthetic",
       "is_valid": true
     },
     {
-      "question_id": "96e48e54-5737-4f6e-a274-b5de6c36997d",
-      "question": "What happens when key is None in the CPU attention backend's reshape logic?",
-      "answer": "When key is None, the code asserts that value must also be None, ensuring both key and value tensors are either both present or both absent together.",
+      "question_id": "5c2a21a1-9fbb-4d0f-b934-9bee0aa841e4",
+      "question": "What is the default value of bot_token in Phi4MiniJsonToolParser?",
+      "answer": "The default value of bot_token in Phi4MiniJsonToolParser is \"functools\".",
       "sources": [
         {
-          "file_path": "data/raw/vllm-0.10.1/vllm/v1/attention/backends/cpu_attn.py",
-          "first_character_index": 19793,
-          "last_character_index": 20739
+          "file_path": "data/raw/vllm-0.10.1/vllm/entrypoints/openai/tool_parsers/phi4mini_tool_parser.py",
+          "first_character_index": 772,
+          "last_character_index": 1767
         }
       ],
       "difficulty": "synthetic",
       "is_valid": true
     },
     {
-      "question_id": "f1fb35e6-1a65-48e1-8c99-f5e25df6f00c",
-      "question": "What is the default data type for indices_type parameter in the routing simulator's expert selection method?",
-      "answer": "The default data type for indices_type is torch.long, which is set when indices_type is None.",
+      "question_id": "ce91f885-2a76-4963-8d74-1a3e6b544b6c",
+      "question": "What is the default value of tokenization_kwargs in vLLM's pooling method?",
+      "answer": "The default value of tokenization_kwargs is None, and when it's None, it gets initialized to an empty dictionary `dict[str, Any]()`.",
       "sources": [
         {
-          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/layers/fused_moe/routing_simulator.py",
-          "first_character_index": 3174,
-          "last_character_index": 4190
+          "file_path": "data/raw/vllm-0.10.1/vllm/entrypoints/llm.py",
+          "first_character_index": 50678,
+          "last_character_index": 51630
         }
       ],
       "difficulty": "synthetic",
       "is_valid": true
     },
     {
-      "question_id": "5dee8def-bbf7-44f4-b163-96968cd1572f",
-      "question": "What dimension handling does vLLM's transformers model apply to vision embeddings when they are 2D tensors?",
-      "answer": "When vision_embeddings is a 2D tensor (ndim == 2), vLLM automatically adds an extra dimension using unsqueeze(0) to make it 3D before further processing.",
+      "question_id": "8041350d-52cf-44b1-a308-5e8c430ef505",
+      "question": "What metrics are logged at the request level in vLLM's metrics engine?",
+      "answer": "The request level metrics logged are: histogram_e2e_time_request (end-to-end time), histogram_queue_time_request (queue time), and histogram_inference_time_request (inference time).",
       "sources": [
         {
-          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/models/transformers.py",
-          "first_character_index": 32063,
-          "last_character_index": 32808
+          "file_path": "data/raw/vllm-0.10.1/vllm/engine/metrics.py",
+          "first_character_index": 19648,
+          "last_character_index": 20714
         }
       ],
       "difficulty": "synthetic",
       "is_valid": true
     },
     {
-      "question_id": "4d752f03-1006-4df9-9fde-98b947c79f66",
-      "question": "What is the default value of the pin_memory parameter in MultiModalKwargs._try_stack method?",
-      "answer": "The default value of the pin_memory parameter in MultiModalKwargs._try_stack method is False.",
+      "question_id": "14219845-46ce-4597-93bc-925793eced33",
+      "question": "What is the default value of inputs_embeds parameter in GemmaModel's forward method?",
+      "answer": "The default value of inputs_embeds parameter in GemmaModel's forward method is None.",
       "sources": [
         {
-          "file_path": "data/raw/vllm-0.10.1/vllm/multimodal/inputs.py",
-          "first_character_index": 22826,
-          "last_character_index": 23889
+          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/models/gemma.py",
+          "first_character_index": 10866,
+          "last_character_index": 11422
         }
       ],
       "difficulty": "synthetic",
       "is_valid": true
     },
     {
-      "question_id": "b0792edd-53b8-40b5-aaf0-d00416dfae23",
-      "question": "What are all possible values for the QuickReduceRegime enum in vLLM's distributed communication?",
-      "answer": "The QuickReduceRegime enum has 5 possible values: FP (0), INT8 (1), INT6 (2), INT4 (3), and NONE (4).",
-      "sources": [
-        {
-          "file_path": "data/raw/vllm-0.10.1/vllm/distributed/device_communicators/quick_all_reduce.py",
-          "first_character_index": 949,
-          "last_character_index": 1812
-        }
-      ],
-      "difficulty": "synthetic",
-      "is_valid": true
-    },
-    {
-      "question_id": "3786b834-ca12-4d88-9b2e-47c2d878827c",
-      "question": "What's the default value of max_position_embeddings in ChameleonSwinDecoderLayer?",
-      "answer": "The default value of max_position_embeddings is 4096 in the ChameleonSwinDecoderLayer constructor when the attribute is not present in the config object.",
-      "sources": [
-        {
-          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/models/chameleon.py",
-          "first_character_index": 15006,
-          "last_character_index": 15832
-        }
-      ],
-      "difficulty": "synthetic",
-      "is_valid": true
-    },
-    {
-      "question_id": "9024881e-e178-462f-8435-7fc4609da96a",
-      "question": "What happens when the residual parameter is None in Gemma2DecoderLayer's forward method?",
-      "answer": "When residual is None, it is set to the input hidden_states value, and then hidden_states is passed through the input_layernorm. This differs from the non-None case where both hidden_states and residual are processed together by the input_layernorm.",
-      "sources": [
-        {
-          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/models/gemma2.py",
-          "first_character_index": 8807,
-          "last_character_index": 9692
-        }
-      ],
-      "difficulty": "synthetic",
-      "is_valid": true
-    },
-    {
-      "question_id": "a1660e69-44a1-48da-a2a7-5a84be305016",
-      "question": "What is the default value of the spec_step_index parameter in DeepSeekMultiTokenPredictor's forward method?",
-      "answer": "The default value of spec_step_index in the forward method is 0.",
-      "sources": [
-        {
-          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/models/deepseek_mtp.py",
-          "first_character_index": 2477,
-          "last_character_index": 3444
-        }
-      ],
-      "difficulty": "synthetic",
-      "is_valid": true
-    },
-    {
-      "question_id": "22018181-e293-4308-8289-ecfaac26406f",
-      "question": "What happens when a reshape operation in vLLM's noop elimination has more than one -1 in the shape parameter?",
-      "answer": "The reshape operation is skipped and not eliminated. The code checks if `shape.count(-1) > 1` and continues to the next node without performing any optimization, as this represents invalid reshape arguments.",
-      "sources": [
-        {
-          "file_path": "data/raw/vllm-0.10.1/vllm/compilation/noop_elimination.py",
-          "first_character_index": 2778,
-          "last_character_index": 3877
-        }
-      ],
-      "difficulty": "synthetic",
-      "is_valid": true
-    },
-    {
-      "question_id": "79ef0eef-b8b3-49d1-a8d9-30b99ce0c4d7",
-      "question": "What is the default value for the use_bitsandbytes_4bit attribute when it's not present on a parameter object in vLLM's linear layer?",
-      "answer": "The default value is False, as specified by the getattr call: `getattr(param, \"use_bitsandbytes_4bit\", False)`.",
+      "question_id": "8a9d5369-cfb9-4dcf-87a0-1417800b5fd2",
+      "question": "What is the gather_output parameter set to in the QKVParallelLinear layer's super().__init__ call?",
+      "answer": "The gather_output parameter is set to False in the QKVParallelLinear layer's super().__init__ call.",
       "sources": [
         {
           "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/layers/linear.py",
-          "first_character_index": 46123,
-          "last_character_index": 47089
+          "first_character_index": 39356,
+          "last_character_index": 40024
         }
       ],
       "difficulty": "synthetic",
       "is_valid": true
     },
     {
-      "question_id": "92d69198-b21e-416c-a8ba-bc8a6653c4d9",
-      "question": "What conditions must be met for use_aiter_and_is_supported to be True in vLLM's FP8 quantization?",
-      "answer": "For use_aiter_and_is_supported to be True, all four conditions must be met: the platform must be ROCm, VLLM_ROCM_USE_AITER environment variable must be set, VLLM_ROCM_USE_AITER_LINEAR environment variable must be set, and the platform must support FP8_FNUZ format.",
+      "question_id": "4b7ed937-4e7b-4ebe-85d6-21bfac351b3a",
+      "question": "What prefixes are skipped in Gemma3's load_weights method when tie_word_embeddings is True?",
+      "answer": "When tie_word_embeddings is True in the Gemma3 model config, the load_weights method skips the prefix \"lm_head.\" by passing [\"lm_head.\"] to the skip_prefixes parameter of AutoWeightsLoader.",
       "sources": [
         {
-          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/layers/quantization/fp8.py",
-          "first_character_index": 8412,
-          "last_character_index": 9519
+          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/models/gemma3.py",
+          "first_character_index": 21263,
+          "last_character_index": 21617
         }
       ],
       "difficulty": "synthetic",
       "is_valid": true
     },
     {
-      "question_id": "7d3ccec1-4036-465d-a081-579807af5896",
-      "question": "What are the supported spatial pooling modes in LlavaNextVideoPooler?",
-      "answer": "The LlavaNextVideoPooler supports two spatial pooling modes: \"average\" (which uses nn.AvgPool2d) and \"max\" (which uses nn.MaxPool2d). Any other mode will raise a ValueError.",
+      "question_id": "53f164de-b91c-462f-b880-239580d83be1",
+      "question": "What condition determines when DeepSeek-V3 MTP modules skip loading weights that don't contain \".layers\" in their name?",
+      "answer": "Weights without \".layers\" in their name are skipped when `spec_layer` is not equal to `self.model.mtp_start_layer_idx`, because MTP modules share the embedding layer and only the first weights should be loaded.",
       "sources": [
         {
-          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/models/llava_next_video.py",
-          "first_character_index": 7324,
-          "last_character_index": 8148
+          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/models/deepseek_mtp.py",
+          "first_character_index": 10119,
+          "last_character_index": 10918
         }
       ],
       "difficulty": "synthetic",
       "is_valid": true
     },
     {
-      "question_id": "cb7cbccd-ab96-4695-9c7a-9197e6b254a8",
-      "question": "What is the default value for apply_router_weight_on_input parameter in the DeepGemm MoE kernel function call?",
-      "answer": "The apply_router_weight_on_input parameter is passed as a keyword argument without a default value in the function call, meaning it must be provided by the caller when invoking the FusedMoEModularKernel.",
+      "question_id": "c4ca02cb-04b2-4f85-983b-c45fdcabd3c6",
+      "question": "What are the default values for sm_scale and logit_cap parameters in mla_decode_fwd_impl?",
+      "answer": "In mla_decode_fwd_impl, sm_scale defaults to 1.0 and logit_cap defaults to 0.0.",
       "sources": [
         {
-          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/layers/fused_moe/deep_gemm_moe.py",
-          "first_character_index": 13157,
-          "last_character_index": 13634
+          "file_path": "data/raw/vllm-0.10.1/vllm/attention/ops/rocm_aiter_mla.py",
+          "first_character_index": 2142,
+          "last_character_index": 2891
         }
       ],
       "difficulty": "synthetic",
       "is_valid": true
     },
     {
-      "question_id": "02b4ba56-66f8-4cf5-8d0a-621ea70030e7",
-      "question": "What are the compilation levels that cause do_not_compile to be set to True in vLLM's compilation decorator?",
-      "answer": "The do_not_compile flag is set to True when the compilation level is CompilationLevel.NO_COMPILATION or CompilationLevel.DYNAMO_AS_IS, or when the system doesn't support dynamo, or when the class should be ignored for torch compile.",
+      "question_id": "519b4308-5c14-4795-a160-be005a7ea3a1",
+      "question": "What is the default value for num_key_value_heads in vLLM's Hunyuan model configuration?",
+      "answer": "The default value for num_key_value_heads is num_attention_heads, obtained using `getattr(self.config, \"num_key_value_heads\", self.config.num_attention_heads)` in the Hunyuan model's load_weights method.",
       "sources": [
         {
-          "file_path": "data/raw/vllm-0.10.1/vllm/compilation/decorators.py",
-          "first_character_index": 6249,
-          "last_character_index": 7113
+          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/models/hunyuan_v1.py",
+          "first_character_index": 26778,
+          "last_character_index": 27842
         }
       ],
       "difficulty": "synthetic",
       "is_valid": true
     },
     {
-      "question_id": "a96c1a73-d5d0-4599-85ac-9dd74c52c20f",
-      "question": "What is the default value of inputs_embeds parameter in DeepSeek model's forward method?",
-      "answer": "The default value of inputs_embeds parameter in the DeepSeek model's forward method is None.",
+      "question_id": "dc9d8213-efbd-4d3c-a153-929de5b80f67",
+      "question": "What data type are the g_idx sort indices converted to in GPTQ Marlin quantization?",
+      "answer": "The g_idx sort indices are converted to torch.int32 data type using `.to(torch.int32)` when sorting both w13_g_idx and w2_g_idx tensors.",
       "sources": [
         {
-          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/models/deepseek.py",
-          "first_character_index": 14388,
-          "last_character_index": 14777
+          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/layers/quantization/gptq_marlin.py",
+          "first_character_index": 21293,
+          "last_character_index": 22423
         }
       ],
       "difficulty": "synthetic",
       "is_valid": true
     },
     {
-      "question_id": "94ade925-c345-413f-8410-48cf17c65b99",
-      "question": "What prefixes does the AutoWeightsLoader skip in MiniCPM Eagle model when tie_word_embeddings is True?",
-      "answer": "When tie_word_embeddings is True, the AutoWeightsLoader skips the prefix \"lm_head.\" in the MiniCPM Eagle model's load_weights method.",
-      "sources": [
-        {
-          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/models/minicpm_eagle.py",
-          "first_character_index": 15245,
-          "last_character_index": 15901
-        }
-      ],
-      "difficulty": "synthetic",
-      "is_valid": true
-    },
-    {
-      "question_id": "eea9e938-c8f8-4a7a-b262-66e81e9a0201",
-      "question": "What are all the NVML GPU instance profile constants defined in vLLM's pynvml module?",
-      "answer": "The NVML GPU instance profile constants are: NVML_GPU_INSTANCE_PROFILE_1_SLICE_GFX (0xA), NVML_GPU_INSTANCE_PROFILE_2_SLICE_GFX (0xB), NVML_GPU_INSTANCE_PROFILE_4_SLICE_GFX (0xC), and NVML_GPU_INSTANCE_PROFILE_COUNT (0xD).",
-      "sources": [
-        {
-          "file_path": "data/raw/vllm-0.10.1/vllm/third_party/pynvml.py",
-          "first_character_index": 82787,
-          "last_character_index": 83673
-        }
-      ],
-      "difficulty": "synthetic",
-      "is_valid": true
-    },
-    {
-      "question_id": "b9f85113-c988-47ad-993b-01aec1efe22d",
-      "question": "What are the shard_id values used in the stacked_params_mapping for gate_up_proj in vLLM's step3_text model?",
-      "answer": "The shard_id values are 0 for .gate_proj and 1 for .up_proj when mapping from .gate_up_proj in the stacked_params_mapping.",
-      "sources": [
-        {
-          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/models/step3_text.py",
-          "first_character_index": 16840,
-          "last_character_index": 17846
-        }
-      ],
-      "difficulty": "synthetic",
-      "is_valid": true
-    },
-    {
-      "question_id": "ef591476-8135-4e25-baa9-96c42dbe3ee5",
-      "question": "What is the default value of tie_word_embeddings in vLLM's FalconForCausalLM class when the config doesn't specify it?",
-      "answer": "True. The FalconForCausalLM class sets tie_word_embeddings to True by default when config.tie_word_embeddings is None, because only Falcon-11B doesn't share lm_head weight with word embeddings and previous Falcon models don't have the tie_word_embeddings config.",
-      "sources": [
-        {
-          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/models/falcon.py",
-          "first_character_index": 18924,
-          "last_character_index": 19993
-        }
-      ],
-      "difficulty": "synthetic",
-      "is_valid": true
-    },
-    {
-      "question_id": "df39833c-7c8c-4e82-b6fd-a66f3b8ce929",
-      "question": "What is the default value for engine_id when creating connectors in MultiKVConnector?",
-      "answer": "The default value for engine_id is `vllm_config.kv_transfer_config.engine_id`, retrieved using `ktc.get(\"engine_id\", vllm_config.kv_transfer_config.engine_id)` in the MultiKVConnector.__init__ method.",
-      "sources": [
-        {
-          "file_path": "data/raw/vllm-0.10.1/vllm/distributed/kv_transfer/kv_connector/v1/multi_connector.py",
-          "first_character_index": 1385,
-          "last_character_index": 2495
-        }
-      ],
-      "difficulty": "synthetic",
-      "is_valid": true
-    },
-    {
-      "question_id": "17204ac3-d7f6-4d82-b2fc-69125f6bb1e9",
-      "question": "What datasets are supported by ASRDataset and MLPerfDataset in vLLM benchmarks?",
-      "answer": "ASRDataset and MLPerfDataset each have their own SUPPORTED_DATASET_PATHS class attributes that define which dataset paths they support, and both automatically set the hf_split to \"train\" when their supported datasets are used.",
-      "sources": [
-        {
-          "file_path": "data/raw/vllm-0.10.1/vllm/benchmarks/datasets.py",
-          "first_character_index": 25581,
-          "last_character_index": 26446
-        }
-      ],
-      "difficulty": "synthetic",
-      "is_valid": true
-    },
-    {
-      "question_id": "d40d1b96-89d9-49b0-b2bb-85202cb491f3",
-      "question": "What are some of the test model names used in vLLM's test_utils.py for testing different model types and quantization methods?",
-      "answer": "The test_utils.py file includes test models such as \"nm-testing/TinyLlama-1.1B-Chat-v1.0-gsm8k-pruned.2of4-tensor_wts_tensor_act_int8-BitM\" for BitM quantization, \"nm-testing/TinyLlama-1.1B-Chat-v1.0-INT8-Dynamic-IA-Per-Channel-Weight-testing\" for INT8 dynamic quantization, \"nvidia/NVLM-D-72B\" for large vision-language models, \"Qwen/Qwen2-VL-2B-Instruct\" for vision-language models, \"sentence-transformers/all-roberta-large-v1\" for embedding models, and \"shuyuej/Llama-3.2-1B-Instruct-GPTQ\" for GPTQ quantization testing.",
-      "sources": [
-        {
-          "file_path": "data/raw/vllm-0.10.1/vllm/test_utils.py",
-          "first_character_index": 4504,
-          "last_character_index": 5611
-        }
-      ],
-      "difficulty": "synthetic",
-      "is_valid": true
-    },
-    {
-      "question_id": "5ddbbb60-4372-4ce2-b0a9-64e59803e7e1",
-      "question": "What is the default value of global_num_experts parameter in the forward_xpu method of vLLM's fused MOE layer?",
-      "answer": "The default value of global_num_experts in the forward_xpu method is -1.",
-      "sources": [
-        {
-          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/layers/fused_moe/layer.py",
-          "first_character_index": 23124,
-          "last_character_index": 23989
-        }
-      ],
-      "difficulty": "synthetic",
-      "is_valid": true
-    },
-    {
-      "question_id": "8e79a26d-0035-449d-9fb8-e50ac242396a",
-      "question": "What is the default value for the intermediate_tensors parameter in GranitemoehybridForCausalLM's forward method?",
-      "answer": "The default value for the intermediate_tensors parameter in the forward method is None, as specified by the type hint Optional[IntermediateTensors] = None.",
-      "sources": [
-        {
-          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/models/granitemoehybrid.py",
-          "first_character_index": 26157,
-          "last_character_index": 26669
-        }
-      ],
-      "difficulty": "synthetic",
-      "is_valid": true
-    },
-    {
-      "question_id": "4ac3026d-7b4f-4723-9116-7aa546efed71",
-      "question": "What is the default value of the dst parameter in tensor_model_parallel_gather function?",
-      "answer": "The default value of the `dst` parameter in `tensor_model_parallel_gather` is 0.",
-      "sources": [
-        {
-          "file_path": "data/raw/vllm-0.10.1/vllm/distributed/communication_op.py",
-          "first_character_index": 931,
-          "last_character_index": 1562
-        }
-      ],
-      "difficulty": "synthetic",
-      "is_valid": true
-    },
-    {
-      "question_id": "e5baac73-d8dc-4ea5-ac58-41c8d3419f28",
-      "question": "What value is used for m_j when the computed maximum is negative infinity in vLLM's Triton attention implementation?",
-      "answer": "When m_j is negative infinity (due to masking of the entire row in sliding window attention), it is set to 0.0 to avoid NaN values using `tl.where(m_j > float(\"-inf\"), m_j, 0.0)`.",
-      "sources": [
-        {
-          "file_path": "data/raw/vllm-0.10.1/vllm/attention/ops/triton_unified_attention.py",
-          "first_character_index": 8483,
-          "last_character_index": 9609
-        }
-      ],
-      "difficulty": "synthetic",
-      "is_valid": true
-    },
-    {
-      "question_id": "b01b004f-6b12-404b-923d-c9e9aac9fb84",
-      "question": "What is the default value of the pad_to parameter in vLLM's pad_vocab_size function?",
-      "answer": "The default value of the pad_to parameter in pad_vocab_size function is DEFAULT_VOCAB_PADDING_SIZE.",
-      "sources": [
-        {
-          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/layers/vocab_parallel_embedding.py",
-          "first_character_index": 1845,
-          "last_character_index": 2733
-        }
-      ],
-      "difficulty": "synthetic",
-      "is_valid": true
-    },
-    {
-      "question_id": "6adb31ac-4f50-4dc4-8383-47b6c47a3a3f",
-      "question": "What is the default lora_int_id value when lora_request is None in vLLM's sequence?",
-      "answer": "The default lora_int_id value is 0 when lora_request is None, as returned by the lora_int_id property.",
-      "sources": [
-        {
-          "file_path": "data/raw/vllm-0.10.1/vllm/sequence.py",
-          "first_character_index": 19719,
-          "last_character_index": 20042
-        }
-      ],
-      "difficulty": "synthetic",
-      "is_valid": true
-    },
-    {
-      "question_id": "5cd305eb-6726-4663-a730-441d0060daf4",
-      "question": "What condition must be met for prompt_tokens_details to be included in the final usage info in vLLM's completion serving?",
-      "answer": "Both `self.enable_prompt_tokens_details` and `num_cached_tokens` must be truthy values for `prompt_tokens_details` to be added to the `final_usage_info`.",
-      "sources": [
-        {
-          "file_path": "data/raw/vllm-0.10.1/vllm/entrypoints/openai/serving_completion.py",
-          "first_character_index": 19314,
-          "last_character_index": 20368
-        }
-      ],
-      "difficulty": "synthetic",
-      "is_valid": true
-    },
-    {
-      "question_id": "30622359-490d-493a-8f1c-6f05f80bc91b",
-      "question": "What happens to input_ids when inputs_embeds is None in LlaVA-NeXT-Video's forward pass?",
-      "answer": "When inputs_embeds is None, the input_ids is set to None after vision embeddings are generated and input embeddings are obtained, so that only inputs_embeds is passed to the language model.",
-      "sources": [
-        {
-          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/models/llava_next_video.py",
-          "first_character_index": 16530,
-          "last_character_index": 17564
-        }
-      ],
-      "difficulty": "synthetic",
-      "is_valid": true
-    },
-    {
-      "question_id": "ce1a4fb2-2386-462d-9e53-7c343d769c9a",
-      "question": "What environment variable does vLLM's collect_env.py check as a fallback when CUDNN library detection fails?",
-      "answer": "The CUDNN_LIBRARY environment variable is checked as a fallback when the initial CUDNN library detection returns empty output or non-standard return codes (not 0 or 1).",
-      "sources": [
-        {
-          "file_path": "data/raw/vllm-0.10.1/vllm/collect_env.py",
-          "first_character_index": 7398,
-          "last_character_index": 8061
-        }
-      ],
-      "difficulty": "synthetic",
-      "is_valid": true
-    },
-    {
-      "question_id": "17087e20-d7c9-4c3a-9b8b-0e948a681694",
-      "question": "What parameter value is set for requires_grad when creating Parameter objects in _load_weights_from_qkv_linear method?",
-      "answer": "The requires_grad parameter is set to False for all Parameter objects (q_weight, k_weight, and v_weight) created in the _load_weights_from_qkv_linear method.",
-      "sources": [
-        {
-          "file_path": "data/raw/vllm-0.10.1/vllm/distributed/tpu_distributed_utils.py",
-          "first_character_index": 2425,
-          "last_character_index": 3212
-        }
-      ],
-      "difficulty": "synthetic",
-      "is_valid": true
-    },
-    {
-      "question_id": "b7a33ae4-5232-47be-b8fc-9370be3ab073",
-      "question": "What are the dimensions and data types of the tensors returned by get_inputs method in LastAllReduceRMSNormPattern?",
-      "answer": "The get_inputs method in LastAllReduceRMSNormPattern returns three tensors, all with dimensions [4, 4]: mm_1 (empty tensor), residual (empty tensor), and rms_norm_weights (empty tensor). All tensors use the instance's device and dtype attributes.",
-      "sources": [
-        {
-          "file_path": "data/raw/vllm-0.10.1/vllm/compilation/sequence_parallelism.py",
-          "first_character_index": 7405,
-          "last_character_index": 7916
-        }
-      ],
-      "difficulty": "synthetic",
-      "is_valid": true
-    },
-    {
-      "question_id": "3c524f7f-48dd-49f2-95a6-a668f6d5af26",
-      "question": "Can draft_probs be None in vLLM's rejection sampler and when does this happen?",
-      "answer": "Yes, draft_probs can be None in the rejection sampler. This happens when probabilities are not provided, specifically in the case of ngram spec decode.",
-      "sources": [
-        {
-          "file_path": "data/raw/vllm-0.10.1/vllm/v1/sample/rejection_sampler.py",
-          "first_character_index": 2267,
-          "last_character_index": 3845
-        }
-      ],
-      "difficulty": "synthetic",
-      "is_valid": true
-    },
-    {
-      "question_id": "a99a010d-4de4-4f17-ac4f-bf31f19db7ea",
-      "question": "What parameter type does the copy_operation parameter accept in NixlConnector's set_host_xfer_buffer_ops method?",
-      "answer": "The copy_operation parameter accepts type CopyBlocksOp in the set_host_xfer_buffer_ops method.",
-      "sources": [
-        {
-          "file_path": "data/raw/vllm-0.10.1/vllm/distributed/kv_transfer/kv_connector/v1/nixl_connector.py",
-          "first_character_index": 27233,
-          "last_character_index": 27673
-        }
-      ],
-      "difficulty": "synthetic",
-      "is_valid": true
-    },
-    {
-      "question_id": "ec9d99ac-0dd1-4e40-b840-df41a82aff1b",
-      "question": "What value is used for the num_kv_heads parameter when calling get_mla_metadata in FlashMLAState's graph_capture method?",
-      "answer": "The value 1 is used for the num_kv_heads parameter, with a comment indicating \"MQA for the decode path\" (Multi-Query Attention).",
-      "sources": [
-        {
-          "file_path": "data/raw/vllm-0.10.1/vllm/attention/backends/flashmla.py",
-          "first_character_index": 2893,
-          "last_character_index": 3766
-        }
-      ],
-      "difficulty": "synthetic",
-      "is_valid": true
-    },
-    {
-      "question_id": "c741046d-939d-4493-bd9a-2a5d89cc5f7f",
-      "question": "What is the default value of the bias parameter in the __init__ method of vLLM's mllama model convolution class?",
-      "answer": "The default value of the bias parameter is False.",
-      "sources": [
-        {
-          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/models/mllama.py",
-          "first_character_index": 15566,
-          "last_character_index": 16314
-        }
-      ],
-      "difficulty": "synthetic",
-      "is_valid": true
-    },
-    {
-      "question_id": "df5084f8-4378-43c9-aaf1-55147460923a",
-      "question": "What is the constant value for NVML_FI_DEV_NVLINK_RECOVERY_ERROR_COUNT_TOTAL in vLLM's pynvml module?",
-      "answer": "The constant value is 59, representing the NVLink Recovery Error Counter total for all Lanes.",
-      "sources": [
-        {
-          "file_path": "data/raw/vllm-0.10.1/vllm/third_party/pynvml.py",
-          "first_character_index": 21285,
-          "last_character_index": 22291
-        }
-      ],
-      "difficulty": "synthetic",
-      "is_valid": true
-    },
-    {
-      "question_id": "83396129-7585-435e-9683-271ddfa46475",
-      "question": "What are the expected tensor dimensions for w13_weight_scale in vLLM's MXFP4 quantization layer?",
-      "answer": "The w13_weight_scale tensor must have 3 dimensions with shape [num_experts, intermediate_size * 2, hidden_size // sf_block_size].",
-      "sources": [
-        {
-          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/layers/quantization/mxfp4.py",
-          "first_character_index": 11210,
-          "last_character_index": 12073
-        }
-      ],
-      "difficulty": "synthetic",
-      "is_valid": true
-    },
-    {
-      "question_id": "da1e13f1-5be1-4854-ac7c-4ee8f6508469",
-      "question": "What's the default value of min_stats_update_interval_ms in DPCoordinatorProc's __init__ method?",
-      "answer": "The default value of min_stats_update_interval_ms is 100 milliseconds in the DPCoordinatorProc.__init__ method.",
-      "sources": [
-        {
-          "file_path": "data/raw/vllm-0.10.1/vllm/v1/engine/coordinator.py",
-          "first_character_index": 4418,
-          "last_character_index": 5414
-        }
-      ],
-      "difficulty": "synthetic",
-      "is_valid": true
-    },
-    {
-      "question_id": "8b219348-ad43-407d-9b13-46cd8fa2fa1c",
-      "question": "What does the simple_buffer module return when tokens_recver is None in the KV lookup buffer?",
-      "answer": "The simple_buffer module returns `True` when `tokens_recver` is None, which represents a consumer sending an empty request with \"DROP SELECT * LIMIT 1\" semantics, meaning any data in the buffer can be drop-selected.",
-      "sources": [
-        {
-          "file_path": "data/raw/vllm-0.10.1/vllm/distributed/kv_transfer/kv_lookup_buffer/simple_buffer.py",
-          "first_character_index": 2062,
-          "last_character_index": 2872
-        }
-      ],
-      "difficulty": "synthetic",
-      "is_valid": true
-    },
-    {
-      "question_id": "f9d7bb96-a32b-4caf-86a0-158a821354c4",
-      "question": "What is the default value of the cutlass_block_fp8_supported parameter in apply_w8a8_block_fp8_linear?",
-      "answer": "The default value of cutlass_block_fp8_supported parameter in apply_w8a8_block_fp8_linear is CUTLASS_BLOCK_FP8_SUPPORTED (a constant defined elsewhere in the module).",
-      "sources": [
-        {
-          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/layers/quantization/utils/fp8_utils.py",
-          "first_character_index": 3702,
-          "last_character_index": 4162
-        }
-      ],
-      "difficulty": "synthetic",
-      "is_valid": true
-    },
-    {
-      "question_id": "e9b6052b-222e-432d-9582-064471de4b91",
-      "question": "What is the default value of BLOCK_TABLE_EXTENDER in MLACommonMetadataBuilder?",
-      "answer": "The default value of BLOCK_TABLE_EXTENDER in MLACommonMetadataBuilder is an empty list of lists: `[]` with type hint `list[list[int]]`.",
+      "question_id": "f5af80c1-a5f7-46de-9c1e-225c2224a06c",
+      "question": "What dimensions does the kv_nope tensor get split into in the MLA attention backend?",
+      "answer": "The kv_nope tensor is split into two parts along the last dimension: k_nope with dimension self.qk_nope_head_dim and v with dimension self.v_head_dim.",
       "sources": [
         {
           "file_path": "data/raw/vllm-0.10.1/vllm/attention/backends/mla/common.py",
-          "first_character_index": 25304,
-          "last_character_index": 26305
+          "first_character_index": 46279,
+          "last_character_index": 47294
         }
       ],
       "difficulty": "synthetic",
       "is_valid": true
     },
     {
-      "question_id": "4a5b9aca-fbf7-486d-b210-47913db68ba7",
-      "question": "What condition prevents tensors from being moved to device in FlashInfer attention backend's prepare method?",
-      "answer": "When `self.is_profile_run` is True, the tensors (paged_kv_indptr, paged_kv_last_page_len, block_table_bound, seq_lens_tensor, and paged_kv_indices) are not moved to the device because flash attention is used for profiling to determine the number of blocks, so flashinfer input preparation is skipped.",
+      "question_id": "9be7dcb2-51a7-4a92-b744-027136073b1a",
+      "question": "What exception type is caught when generating responses with builtin tools in vLLM's OpenAI serving module?",
+      "answer": "ValueError is caught and converted to an error response using `self.create_error_response(str(e))`.",
       "sources": [
         {
-          "file_path": "data/raw/vllm-0.10.1/vllm/attention/backends/flashinfer.py",
-          "first_character_index": 20391,
-          "last_character_index": 21671
+          "file_path": "data/raw/vllm-0.10.1/vllm/entrypoints/openai/serving_responses.py",
+          "first_character_index": 13812,
+          "last_character_index": 14774
         }
       ],
       "difficulty": "synthetic",
       "is_valid": true
     },
     {
-      "question_id": "43927740-4195-49d1-b606-e2e813d3e2fe",
-      "question": "What's the default value of the gpu parameter in vLLM's get_max_shared_memory_bytes function?",
-      "answer": "The default value of the gpu parameter in get_max_shared_memory_bytes is 0.",
-      "sources": [
-        {
-          "file_path": "data/raw/vllm-0.10.1/vllm/utils/__init__.py",
-          "first_character_index": 14136,
-          "last_character_index": 14915
-        }
-      ],
-      "difficulty": "synthetic",
-      "is_valid": true
-    },
-    {
-      "question_id": "ea812b8d-317d-48bd-a149-bf73747592d5",
-      "question": "What is the type hint for the kv_range_for_decode parameter in the _attention_with_mask method?",
-      "answer": "The kv_range_for_decode parameter has the type hint `list[tuple[int, int]]`, indicating it expects a list of tuples where each tuple contains two integers.",
-      "sources": [
-        {
-          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/models/mllama.py",
-          "first_character_index": 37965,
-          "last_character_index": 38201
-        }
-      ],
-      "difficulty": "synthetic",
-      "is_valid": true
-    },
-    {
-      "question_id": "5ff8e342-b4e2-45e1-9ef0-990915c5bb1f",
-      "question": "What is the default timeout value for VLLM_RPC_TIMEOUT environment variable?",
-      "answer": "The default value for VLLM_RPC_TIMEOUT is 10000 milliseconds (10 seconds), as specified in the lambda function that calls `int(os.getenv(\"VLLM_RPC_TIMEOUT\", \"10000\"))`.",
+      "question_id": "4bfa6b06-86f3-4ef5-a705-b206f8134075",
+      "question": "What is the default value for VLLM_DP_SIZE environment variable in vLLM?",
+      "answer": "The default value for VLLM_DP_SIZE is \"1\" (as a string, which gets converted to integer 1).",
       "sources": [
         {
           "file_path": "data/raw/vllm-0.10.1/vllm/envs.py",
-          "first_character_index": 26404,
-          "last_character_index": 27385
+          "first_character_index": 35498,
+          "last_character_index": 36558
         }
       ],
       "difficulty": "synthetic",
       "is_valid": true
     },
     {
-      "question_id": "cc784ab6-ef8a-402d-b874-4160ec7c87f1",
-      "question": "What determines whether custom allreduce is enabled in vLLM's CudaCommunicator?",
-      "answer": "Custom allreduce is enabled only when \"tp\" is present in the unique_name parameter and the global _ENABLE_CUSTOM_ALL_REDUCE flag is True. If \"tp\" is not in unique_name, use_custom_allreduce is set to False regardless of the global flag.",
+      "question_id": "b8749115-e1fa-48e5-b334-0b9b060b8239",
+      "question": "What are the possible choices for the --model-impl argument in vLLM's argument parser?",
+      "answer": "The --model-impl argument accepts choices from the ModelImpl enum, specifically `[f.value for f in ModelImpl]`, which means all the string values defined in the ModelImpl enumeration.",
       "sources": [
         {
-          "file_path": "data/raw/vllm-0.10.1/vllm/distributed/device_communicators/cuda_communicator.py",
-          "first_character_index": 683,
-          "last_character_index": 1657
+          "file_path": "data/raw/vllm-0.10.1/vllm/engine/arg_utils.py",
+          "first_character_index": 25331,
+          "last_character_index": 26343
+        }
+      ],
+      "difficulty": "synthetic",
+      "is_valid": true
+    },
+    {
+      "question_id": "aecb09db-aa46-4aef-9425-7ece7fa80f05",
+      "question": "What are the default initial values for full_attention_group_ids and other_group_ids in KVCacheCoordinator's verify_and_split_kv_cache_groups method?",
+      "answer": "Both `full_attention_group_ids` and `other_group_ids` are initialized as empty lists (`[]`) in the `verify_and_split_kv_cache_groups` method.",
+      "sources": [
+        {
+          "file_path": "data/raw/vllm-0.10.1/vllm/v1/core/kv_cache_coordinator.py",
+          "first_character_index": 9664,
+          "last_character_index": 10163
+        }
+      ],
+      "difficulty": "synthetic",
+      "is_valid": true
+    },
+    {
+      "question_id": "139f769a-2b16-4331-b997-647e5f96a283",
+      "question": "What value does GptOssForCausalLMConfig set as the default reasoning_backend when it's an empty string?",
+      "answer": "GptOssForCausalLMConfig sets the reasoning_backend to \"GptOss\" when it's an empty string in the verify_and_update_config method.",
+      "sources": [
+        {
+          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/models/config.py",
+          "first_character_index": 9100,
+          "last_character_index": 10108
+        }
+      ],
+      "difficulty": "synthetic",
+      "is_valid": true
+    },
+    {
+      "question_id": "b92025c0-c013-4d99-95bb-069c9415f277",
+      "question": "What is the default value of indices_type parameter in RoutingStrategy's route_tokens method?",
+      "answer": "The default value of indices_type parameter in RoutingStrategy's route_tokens method is None.",
+      "sources": [
+        {
+          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/layers/fused_moe/routing_simulator.py",
+          "first_character_index": 479,
+          "last_character_index": 1218
+        }
+      ],
+      "difficulty": "synthetic",
+      "is_valid": true
+    },
+    {
+      "question_id": "0edd143f-0b0d-4198-a2a9-eff52a74e835",
+      "question": "What dimensions does the input tensor x need to have in get_col_major_tma_aligned_tensor function?",
+      "answer": "The input tensor x must have either 2 or 3 dimensions, as enforced by the assertion `assert x.dim() in (2, 3)`.",
+      "sources": [
+        {
+          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/layers/quantization/utils/fp8_utils.py",
+          "first_character_index": 23738,
+          "last_character_index": 24761
+        }
+      ],
+      "difficulty": "synthetic",
+      "is_valid": true
+    },
+    {
+      "question_id": "accddf20-e57b-498c-9701-e01d9528bcba",
+      "question": "What is the minimum GPU compute capability required for bfloat16 dtype in vLLM?",
+      "answer": "The minimum GPU compute capability required for bfloat16 dtype is 8.0, as checked by the `_check_if_gpu_supports_dtype` function which raises a ValueError if the device capability is below 80 (compute capability 8.0).",
+      "sources": [
+        {
+          "file_path": "data/raw/vllm-0.10.1/vllm/v1/worker/gpu_worker.py",
+          "first_character_index": 26696,
+          "last_character_index": 27606
+        }
+      ],
+      "difficulty": "synthetic",
+      "is_valid": true
+    },
+    {
+      "question_id": "dd49dc4c-64fd-45dc-9a2a-1e7573693d48",
+      "question": "What constraint does the phi4mm model enforce on padding dimensions when resizing images?",
+      "answer": "The phi4mm model enforces that either padding_width or padding_height must be 0 - both cannot be non-zero simultaneously, as verified by the assertion \"padding_width == 0 or padding_height == 0\".",
+      "sources": [
+        {
+          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/models/phi4mm.py",
+          "first_character_index": 21517,
+          "last_character_index": 22579
+        }
+      ],
+      "difficulty": "synthetic",
+      "is_valid": true
+    },
+    {
+      "question_id": "7f1f9e3f-3c3a-4ad0-a8e8-084cadb62152",
+      "question": "What is the default value of the attn_type parameter in CPUAttentionImpl's _run_sdpa_forward method?",
+      "answer": "The default value of the attn_type parameter in CPUAttentionImpl's _run_sdpa_forward method is AttentionType.DECODER.",
+      "sources": [
+        {
+          "file_path": "data/raw/vllm-0.10.1/vllm/v1/attention/backends/cpu_attn.py",
+          "first_character_index": 25476,
+          "last_character_index": 25802
+        }
+      ],
+      "difficulty": "synthetic",
+      "is_valid": true
+    },
+    {
+      "question_id": "0b74588c-b49b-423d-b144-b284bc581176",
+      "question": "What is the default value of projector_ln_mid in UltravoxConfig?",
+      "answer": "The default value of `projector_ln_mid` in `UltravoxConfig` is `False`.",
+      "sources": [
+        {
+          "file_path": "data/raw/vllm-0.10.1/vllm/transformers_utils/configs/ultravox.py",
+          "first_character_index": 357,
+          "last_character_index": 2223
+        }
+      ],
+      "difficulty": "synthetic",
+      "is_valid": true
+    },
+    {
+      "question_id": "b125d546-d292-4508-9cb9-86fac60968bf",
+      "question": "What is the return type annotation for the from_pretrained method in EAGLEConfig?",
+      "answer": "The return type annotation is \"EAGLEConfig\" (a string literal type hint referring to the class itself).",
+      "sources": [
+        {
+          "file_path": "data/raw/vllm-0.10.1/vllm/transformers_utils/configs/eagle.py",
+          "first_character_index": 2611,
+          "last_character_index": 3086
+        }
+      ],
+      "difficulty": "synthetic",
+      "is_valid": true
+    },
+    {
+      "question_id": "d591df7c-7d8d-442b-9e8d-c8c824fe775f",
+      "question": "What is the default value of the status parameter in the num_seqs method of SequenceGroup?",
+      "answer": "The default value of the status parameter in the num_seqs method is None (Optional[SequenceStatus] = None).",
+      "sources": [
+        {
+          "file_path": "data/raw/vllm-0.10.1/vllm/sequence.py",
+          "first_character_index": 33164,
+          "last_character_index": 34167
+        }
+      ],
+      "difficulty": "synthetic",
+      "is_valid": true
+    },
+    {
+      "question_id": "1b654747-9a54-4b79-a348-8b2b4097d919",
+      "question": "What dtype and device are used when converting pooled_data in PoolingRequestOutput.from_seq_group?",
+      "answer": "The pooled_data is converted to dtype=torch.float32 and device=\"cpu\" in the PoolingRequestOutput.from_seq_group method.",
+      "sources": [
+        {
+          "file_path": "data/raw/vllm-0.10.1/vllm/outputs.py",
+          "first_character_index": 15516,
+          "last_character_index": 16275
+        }
+      ],
+      "difficulty": "synthetic",
+      "is_valid": true
+    },
+    {
+      "question_id": "66a5de02-e096-4110-869d-e98121c5f9ad",
+      "question": "What happens when cache_dtype starts with \"fp8\" in FlashAttentionBackend?",
+      "answer": "When cache_dtype starts with \"fp8\", the qkv_dtype is set to the result of FlashAttentionBackend.get_fp8_dtype_for_flashattn(cache_dtype), otherwise it uses self.kv_cache_dtype.",
+      "sources": [
+        {
+          "file_path": "data/raw/vllm-0.10.1/vllm/v1/attention/backends/flash_attn.py",
+          "first_character_index": 11126,
+          "last_character_index": 12125
+        }
+      ],
+      "difficulty": "synthetic",
+      "is_valid": true
+    },
+    {
+      "question_id": "715be5ca-7b95-4733-9a96-ab0479178b82",
+      "question": "What is the default value of the dynamic_image_size parameter in InternVL's _preprocess_video method?",
+      "answer": "The default value of the dynamic_image_size parameter in the _preprocess_video method is None.",
+      "sources": [
+        {
+          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/models/internvl.py",
+          "first_character_index": 19408,
+          "last_character_index": 19571
+        }
+      ],
+      "difficulty": "synthetic",
+      "is_valid": true
+    },
+    {
+      "question_id": "88333288-4b40-47cd-9d27-c3f7cd2ad00d",
+      "question": "What is the default value of the priority parameter in EngineClient's generate method?",
+      "answer": "The default value of the priority parameter in EngineClient's generate method is 0.",
+      "sources": [
+        {
+          "file_path": "data/raw/vllm-0.10.1/vllm/engine/protocol.py",
+          "first_character_index": 1091,
+          "last_character_index": 2118
+        }
+      ],
+      "difficulty": "synthetic",
+      "is_valid": true
+    },
+    {
+      "question_id": "fec11c90-3bba-4561-8b8f-786c72617c12",
+      "question": "What error is raised when using ScoreMultiModalParam with a non-multimodal model in vLLM's LLM class?",
+      "answer": "A ValueError is raised with the message \"ScoreMultiModalParam is not supported for {model_config.architecture}\" when a dictionary containing \"content\" key (ScoreMultiModalParam format) is passed to a non-multimodal model.",
+      "sources": [
+        {
+          "file_path": "data/raw/vllm-0.10.1/vllm/entrypoints/llm.py",
+          "first_character_index": 65182,
+          "last_character_index": 65726
+        }
+      ],
+      "difficulty": "synthetic",
+      "is_valid": true
+    },
+    {
+      "question_id": "2dc1d34a-5d52-4123-8b0b-0b6c2a83d0a9",
+      "question": "What determines whether PagedAttention.split_kv_cache is used versus kv_cache.unbind(0) in the Triton attention backend?",
+      "answer": "The `use_prefill_decode_attn` variable determines the choice. When `use_prefill_decode_attn` is True (set by `self.force_prefill_decode_attn`), it uses `PagedAttention.split_kv_cache(kv_cache, self.num_kv_heads, self.head_size)`. When False, it uses `kv_cache.unbind(0)`.",
+      "sources": [
+        {
+          "file_path": "data/raw/vllm-0.10.1/vllm/v1/attention/backends/triton_attn.py",
+          "first_character_index": 11865,
+          "last_character_index": 12604
+        }
+      ],
+      "difficulty": "synthetic",
+      "is_valid": true
+    },
+    {
+      "question_id": "9f0f951d-7822-4b1d-bbd7-42f1b9b71de9",
+      "question": "What are the default values for cache_config and quant_config parameters in Qwen2MoeDecoderLayer's __init__ method?",
+      "answer": "Both cache_config and quant_config have default values of None in the Qwen2MoeDecoderLayer.__init__ method.",
+      "sources": [
+        {
+          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/models/qwen2_moe.py",
+          "first_character_index": 10514,
+          "last_character_index": 10778
+        }
+      ],
+      "difficulty": "synthetic",
+      "is_valid": true
+    },
+    {
+      "question_id": "63e6aed9-82c1-43fc-a607-cc45839be8ff",
+      "question": "What parameter determines whether cropping is enabled when calculating image tokens in DeepSeek VL2's get_replacement_deepseek_vl2 function?",
+      "answer": "The cropping parameter is set to `len(images) <= 2`, meaning cropping is enabled when there are 2 or fewer images in the ImageProcessorItems collection.",
+      "sources": [
+        {
+          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/models/deepseek_vl2.py",
+          "first_character_index": 9702,
+          "last_character_index": 10745
+        }
+      ],
+      "difficulty": "synthetic",
+      "is_valid": true
+    },
+    {
+      "question_id": "abf5deca-6256-42df-889c-e0388cabdbea",
+      "question": "What data type does the accumulator use in the deep GEMM utility function for fused MoE operations?",
+      "answer": "The accumulator uses `tl.float32` data type, as initialized with `tl.zeros([BLOCK_D], dtype=tl.float32)` and all input values are converted to this type with `.to(tl.float32)` before accumulation.",
+      "sources": [
+        {
+          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/layers/fused_moe/deep_gemm_utils.py",
+          "first_character_index": 8408,
+          "last_character_index": 9430
+        }
+      ],
+      "difficulty": "synthetic",
+      "is_valid": true
+    },
+    {
+      "question_id": "3e8f866a-1db7-4116-9d56-1063dd3b233d",
+      "question": "What is the default value of intermediate_tensors parameter in the forward method of phi4mm model?",
+      "answer": "The default value of intermediate_tensors parameter in the forward method is None, with type hint Optional[IntermediateTensors].",
+      "sources": [
+        {
+          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/models/phi4mm.py",
+          "first_character_index": 47396,
+          "last_character_index": 47668
+        }
+      ],
+      "difficulty": "synthetic",
+      "is_valid": true
+    },
+    {
+      "question_id": "402d75d7-8143-4b5b-8689-00d8f7e8aa10",
+      "question": "What are all possible values for NVML compute mode constants in vLLM's pynvml wrapper?",
+      "answer": "The NVML compute mode constants are: NVML_COMPUTEMODE_DEFAULT (0), NVML_COMPUTEMODE_EXCLUSIVE_THREAD (1, support removed), NVML_COMPUTEMODE_PROHIBITED (2), NVML_COMPUTEMODE_EXCLUSIVE_PROCESS (3), and NVML_COMPUTEMODE_COUNT (4).",
+      "sources": [
+        {
+          "file_path": "data/raw/vllm-0.10.1/vllm/third_party/pynvml.py",
+          "first_character_index": 2996,
+          "last_character_index": 4007
+        }
+      ],
+      "difficulty": "synthetic",
+      "is_valid": true
+    },
+    {
+      "question_id": "2c405452-d0c1-48df-86f8-9dc3a13be9b7",
+      "question": "What value is used to indicate keeping the current rank when reconfiguring data parallel rank in vLLM's GPU worker?",
+      "answer": "ReconfigureRankType.KEEP_CURRENT_RANK is used to indicate that the current data parallel rank should be kept unchanged during reconfiguration.",
+      "sources": [
+        {
+          "file_path": "data/raw/vllm-0.10.1/vllm/v1/worker/gpu_worker.py",
+          "first_character_index": 19816,
+          "last_character_index": 20717
+        }
+      ],
+      "difficulty": "synthetic",
+      "is_valid": true
+    },
+    {
+      "question_id": "520d2d3d-0d0c-440c-97a7-7a56503a0e31",
+      "question": "What is the default value of the is_profile parameter in rearrange_expert_weights_inplace function?",
+      "answer": "The default value of the is_profile parameter in rearrange_expert_weights_inplace is False.",
+      "sources": [
+        {
+          "file_path": "data/raw/vllm-0.10.1/vllm/distributed/eplb/rebalance_execute.py",
+          "first_character_index": 7576,
+          "last_character_index": 7885
+        }
+      ],
+      "difficulty": "synthetic",
+      "is_valid": true
+    },
+    {
+      "question_id": "340601ea-e6cd-4499-b007-b18dffedeae3",
+      "question": "What is the default value for the head_dim parameter in Qwen3MoE's attention mechanism?",
+      "answer": "The head_dim parameter defaults to `hidden_size // self.total_num_heads` when not specified (when head_dim is None or falsy).",
+      "sources": [
+        {
+          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/models/qwen3_moe.py",
+          "first_character_index": 8070,
+          "last_character_index": 9176
+        }
+      ],
+      "difficulty": "synthetic",
+      "is_valid": true
+    },
+    {
+      "question_id": "8da11f19-f336-4d88-8920-136565c86936",
+      "question": "What parameter names are skipped during weight loading in GPT BigCode model?",
+      "answer": "Parameters containing \".attn.bias\" are skipped during weight loading (except for \"c_attn.bias\" which should not be skipped according to the comment), and parameters that return true for `is_pp_missing_parameter(name, self)` are also skipped.",
+      "sources": [
+        {
+          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/models/gpt_bigcode.py",
+          "first_character_index": 9914,
+          "last_character_index": 10887
+        }
+      ],
+      "difficulty": "synthetic",
+      "is_valid": true
+    },
+    {
+      "question_id": "6338706e-771d-49ed-a8c8-dc36b5962cf5",
+      "question": "What parameters does the __init__ method of ExpertsInt8MoEMethod accept?",
+      "answer": "The __init__ method of ExpertsInt8MoEMethod accepts two parameters: `quant_config` of type ExpertsInt8Config and `moe` of type FusedMoEConfig.",
+      "sources": [
+        {
+          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/layers/quantization/experts_int8.py",
+          "first_character_index": 1747,
+          "last_character_index": 2209
+        }
+      ],
+      "difficulty": "synthetic",
+      "is_valid": true
+    },
+    {
+      "question_id": "433f45ea-35ea-486e-8b2e-f913342b4f10",
+      "question": "What is the default value for the bias parameter in LlamaMLP initialization within LlamaDecoderLayer?",
+      "answer": "The default value is False, obtained via `getattr(config, \"mlp_bias\", False)` where False is returned if the \"mlp_bias\" attribute doesn't exist in the config.",
+      "sources": [
+        {
+          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/models/llama.py",
+          "first_character_index": 11024,
+          "last_character_index": 11592
+        }
+      ],
+      "difficulty": "synthetic",
+      "is_valid": true
+    },
+    {
+      "question_id": "3ea70698-b75d-4c31-be5d-c9601295d9ff",
+      "question": "What is the type annotation for the truncate_prompt_tokens parameter in vLLM's _preprocess_completion method?",
+      "answer": "The truncate_prompt_tokens parameter has type `Optional[Annotated[int, Field(ge=-1)]]`, meaning it's an optional integer that must be greater than or equal to -1 when provided.",
+      "sources": [
+        {
+          "file_path": "data/raw/vllm-0.10.1/vllm/entrypoints/openai/serving_engine.py",
+          "first_character_index": 30357,
+          "last_character_index": 30876
+        }
+      ],
+      "difficulty": "synthetic",
+      "is_valid": true
+    },
+    {
+      "question_id": "b8be43f3-f678-410a-b336-188b66a2fc6b",
+      "question": "What are the supported hidden sizes for DeepEP low-latency kernels in vLLM?",
+      "answer": "The supported hidden sizes are [2048, 2560, 4096, 5120, 6144, 7168] as defined in the SUPPORTED_HIDDEN_SIZES class attribute of DeepEPLLPrepareAndFinalize.",
+      "sources": [
+        {
+          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/layers/fused_moe/deepep_ll_prepare_finalize.py",
+          "first_character_index": 1320,
+          "last_character_index": 2303
+        }
+      ],
+      "difficulty": "synthetic",
+      "is_valid": true
+    },
+    {
+      "question_id": "e8aa8017-2c46-4c6d-98c4-3f1cf7efae2c",
+      "question": "Which module types are categorized as unsharded weights modules in vLLM's BitsAndBytesModelLoader?",
+      "answer": "ReplicatedLinear modules are categorized as unsharded weights modules and added to the unsharded_weights_modules list.",
+      "sources": [
+        {
+          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/model_loader/bitsandbytes_loader.py",
+          "first_character_index": 19704,
+          "last_character_index": 20850
+        }
+      ],
+      "difficulty": "synthetic",
+      "is_valid": true
+    },
+    {
+      "question_id": "8b26cc94-d38c-4cdf-b3c6-359125c5800c",
+      "question": "What happens when intermediate_tensors is None in a non-first rank in GraniteMoeHybrid model?",
+      "answer": "A RuntimeError is raised with the message 'Intermediate tensors may not be None!' when intermediate_tensors is None and the pipeline parallel group is not the first rank.",
+      "sources": [
+        {
+          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/models/granitemoehybrid.py",
+          "first_character_index": 15500,
+          "last_character_index": 16470
+        }
+      ],
+      "difficulty": "synthetic",
+      "is_valid": true
+    },
+    {
+      "question_id": "0f7fab87-e9f3-4b70-8e11-089718e55f43",
+      "question": "What is the default value for params_dtype in vLLM's Arctic model layer when it's not specified?",
+      "answer": "When params_dtype is None, it defaults to torch.get_default_dtype().",
+      "sources": [
+        {
+          "file_path": "data/raw/vllm-0.10.1/vllm/model_executor/models/arctic.py",
+          "first_character_index": 4103,
+          "last_character_index": 5111
+        }
+      ],
+      "difficulty": "synthetic",
+      "is_valid": true
+    },
+    {
+      "question_id": "61b6778d-b50a-44b3-a3d9-cdbd19d3c3eb",
+      "question": "What attribute does MistralToolParser use to accumulate streaming arguments for the current tool?",
+      "answer": "MistralToolParser uses the `streamed_args_for_tool` attribute, which is a dictionary that maps tool IDs to their accumulated streaming arguments, accessed with `self.current_tool_id` as the key.",
+      "sources": [
+        {
+          "file_path": "data/raw/vllm-0.10.1/vllm/entrypoints/openai/tool_parsers/mistral_tool_parser.py",
+          "first_character_index": 14537,
+          "last_character_index": 14648
+        }
+      ],
+      "difficulty": "synthetic",
+      "is_valid": true
+    },
+    {
+      "question_id": "0b6820b3-7d2c-4958-a9f2-9dc66cb35596",
+      "question": "What fields are added to attention metadata classes when using make_kv_sharing_fast_prefill_attention_metadata in vLLM?",
+      "answer": "The function adds two fields: 'logits_indices_padded' (type Optional[torch.Tensor], default None) and 'num_logits_indices' (type int, default 0).",
+      "sources": [
+        {
+          "file_path": "data/raw/vllm-0.10.1/vllm/v1/attention/backends/utils.py",
+          "first_character_index": 26685,
+          "last_character_index": 27541
         }
       ],
       "difficulty": "synthetic",

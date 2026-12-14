@@ -33,7 +33,7 @@ class LLM:
         return tokenized
 
     def answer(self, prompt: str) -> str:
-        """Generate an answer from a prompt (at most 75 new tokens).
+        """Generate an answer from a prompt (at most 200 new tokens).
 
         The model is told to answer only from the documentation in the prompt.
 
@@ -56,7 +56,7 @@ class LLM:
             enable_thinking=False)
         encoded_prompt = self.tokenizer(text, return_tensors="pt")
         encoded_prompt_len = encoded_prompt["input_ids"].shape[1]
-        output = self.answerer.generate(**encoded_prompt, max_new_tokens=75)
+        output = self.answerer.generate(**encoded_prompt, max_new_tokens=200)
         output = output[0][encoded_prompt_len:]
         answer = str(self.tokenizer.decode(output, skip_special_tokens=True))
         return answer

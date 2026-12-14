@@ -8,27 +8,27 @@ It answers questions about vLLM's documentation and source code, entirely on you
  ┌────────────┐     ┌────────────┐     ┌────────────┐     ┌────────────┐
  │  INDEXING  │ ──► │ RETRIEVING │ ──► │ AUGMENTING │ ──► │ GENERATING │
  └────────────┘     └────────────┘     └────────────┘     └────────────┘
-  chunk and          rank the           put the best       the LLM writes
-  tokenize the       chunks against     passages and the   the answer from
-  repository         the question      question in a      those passages
+  chunk the          rank the           put the best       the LLM writes
+  repository and     chunks against     passages and the   the answer from
+  split into words   the question       question in a      those passages
                      (BM25)             prompt
 ```
 
 | Stage | What happens | Command |
 |---|---|---|
-| **Indexing** | Split the repository's files into chunks and tokenize them | `index` |
+| **Indexing** | Split the repository's files into chunks and turn each chunk into normalized words | `index` |
 | **Retrieving** | Rank the chunks against the question with BM25, implemented from scratch | `search`, `search_dataset` |
 | **Augmenting** | Read the best passages from the original files and add them to the prompt with the question | `answer`, `answer_dataset` |
 | **Generating** | A local LLM (`Qwen/Qwen3-0.6B`) writes the answer, using only those passages | `answer`, `answer_dataset` |
 
-Retrieval is purely lexical, so no embedding model is needed.
+Retrieval is purely lexical, so no embedding model is needed, and `index`, `search` and `search_dataset` do not load the LLM at all.
 
 ## Requirements
 
 - Python 3.13 or newer
 - [uv](https://docs.astral.sh/uv/)
 - About 2.5 GB of free RAM (the model is loaded in float32, which is faster on CPU)
-- Network access **once**, to download the Qwen3-0.6B weights (about 1.2 GB, cached afterwards)
+- Network access **once**, to download the Qwen3-0.6B weights (about 1.2 GB, cached afterwards). Only `answer` and `answer_dataset` need them
 
 Python dependencies (`fire`, `pydantic`, `torch`, `tqdm`, `transformers`) are declared in [pyproject.toml](pyproject.toml).
 
@@ -57,7 +57,7 @@ unzip compressed/datasets.zip -d data
 | `data/processed/index.json` | no (generated) | The index, written by `index` and read by `search` and `answer` |
 | `data/output/` | no (generated) | Search and answer results |
 
-The model weights are not in the repo: they are downloaded from Hugging Face on the first run. After extracting, run `index` to create the index.
+After extracting, run `index` to create the index. The model weights are not in the repo: they are downloaded from Hugging Face the first time you run `answer` or `answer_dataset`.
 
 
 ## Usage
@@ -70,7 +70,7 @@ uv run python -m src <command> [arguments]
 
 ### `index`
 
-Chunk and tokenize the corpus, then write `data/processed/index.json`.
+Chunk the corpus, split every chunk into words, then write `data/processed/index.json`.
 
 | Option | Default | Meaning |
 |---|---|---|
@@ -80,7 +80,7 @@ Chunk and tokenize the corpus, then write `data/processed/index.json`.
 uv run python -m src index --max_chunk_size=2000
 ```
 
-Run it again whenever you change the chunking or the tokenization.
+Run it again whenever you change the chunking or the word processing: `search` only reads the saved words.
 
 ### `search`
 
@@ -149,16 +149,16 @@ uv run python -m src answer_dataset \
 | Target | Runs |
 |---|---|
 | `make install` | `uv sync` |
-| `make index` | `index` (offline, `HF_HUB_OFFLINE=1`) |
-| `make search` | `search` with a sample question and `--k 10` |
-| `make search_dataset_docs` | `search_dataset` on the docs dataset |
-| `make search_dataset_code` | `search_dataset` on the code dataset |
+| `make index` | `index` |
+| `make search` | `search` with a sample question and `--k 5` |
+| `make search_dataset_docs` | `search_dataset` on the docs dataset, with `--k 10` |
+| `make search_dataset_code` | `search_dataset` on the code dataset, with `--k 10` |
 | `make answer` | `answer` with a sample question |
 | `make answer_dataset_docs` | `answer_dataset` on the docs results |
 | `make answer_dataset_code` | `answer_dataset` on the code results |
 | `make evaluate_docs` | `evaluate` the docs search results |
 | `make evaluate_code` | `evaluate` the code search results |
-| `make run ARGS="..."` | Any command, with your own arguments |
+| `make run` | The command line with no command (prints Fire's help) |
 | `make lint` | `flake8` and `mypy` |
 
 ### Output format
@@ -197,20 +197,25 @@ Each chunk stores its file, its `first_char_index` and `last_char_index` in the 
 | File type | Strategy |
 |---|---|
 | `.py` | Parsed with `ast`; **each function is one chunk**. A function longer than `max_chunk_size` is cut into fixed-size pieces |
-| `.md`, `.txt` | Split recursively on separators, from coarse to fine: `\n# `, `\n## `, `\n### `, `\n\n`, `\n`. A piece still too long after the last separator is cut into fixed-size pieces |
+| `.md`, `.txt` | Split recursively on separators, from coarse to fine: `\n# `, `\n## `, `\n### `, `\n\n`, `\n` (`.txt` files only use the last two). A piece still too long after the last separator is cut into fixed-size pieces |
 
-### 2. Tokenization (`src/utils.py`, `src/index/indexing.py`)
+**Merging small pieces.** When a section is too long and gets split on a finer separator, the resulting pieces are often tiny (a single line or paragraph). `merge_chunks` joins consecutive pieces back together as long as the result stays within `max_chunk_size`. Without it, the median documentation chunk was 24 characters long: such chunks score badly in BM25 and barely overlap the expected sources.
 
-Chunks and queries go through the same pipeline, so their tokens match:
+### 2. Word processing (`src/utils.py`, `src/index/indexing.py`)
 
-1. Lowercase, then tokenize with the Qwen3 tokenizer.
-2. Remove English stopwords and the tokenizer's space marker.
-3. For **code** chunks, also add the full identifiers (`max_model_len`) and their parts (`max`, `model`, `len`).
-4. Add the words of the file path (for example `engine`, `arg`, `utils`) to every chunk.
+Chunks and queries go through the same pipeline, so their words match:
+
+1. Lowercase, then keep only runs of letters, digits and underscores (`[a-z0-9_]+`). Punctuation, backticks and line breaks never stick to a word, so `serve?`, `` `vllm` `` and `(gpu)` become `serve`, `vllm` and `gpu`.
+2. Remove English stopwords, and replace a few accented letters by their ASCII equivalent.
+3. Stem the words with a simple suffix rule (`s`, `ed`, `ing`), so that `requests` matches `request`.
+4. For **code** chunks, also add the full identifiers (`max_model_len`) and their parts (`max`, `model`, `len`).
+5. Add the words of the file path (for example `docs`, `cli`, `serve`) to every chunk.
+
+The first version used the Qwen3 tokenizer here. It cuts words into sub-word pieces (`quant` + `ization`) that match all over the corpus. Switching to whole words was the biggest single gain in recall.
 
 ### 3. Retrieval (`src/search`)
 
-- Chunks are ranked with **BM25**, with `k1 = 1` and `b = 0.5` (set in `calculate_BM25`).
+- Chunks are ranked with **BM25**, with `k1 = 1.2` and `b = 0.5` (set in `calculate_BM25`).
 - The index is scanned once, and the top `k` chunks are kept for every question at the same time, so a whole dataset is scored in a single pass.
 - Exactly `k` passages are always returned. Dropping the ones whose score is far below the others would filter out weak matches, but the subject does not allow it.
 
@@ -256,12 +261,14 @@ It reports Recall@1, @3, @5 and @10. Run the search with `--k 10` to get a meani
 
 ### Results
 
-| Dataset | Questions | Recall@5 |
-|---|---|---|
-| Documentation (public) | 100 | **82%** |
-| Code (public) | 99 | **52%** |
+Measured on the questions in `data/datasets2/` with the built-in `evaluate` command, after `index --max_chunk_size 2000` and `search_dataset --k 10`:
 
-The code score is the weaker one, and improving it is the next goal (see [Future improvements](#future-improvements)). These scores come from the public questions the pipeline was tuned on, so a hidden set may score a little lower.
+| Dataset | Questions | Recall@3 | Recall@5 | Recall@10 |
+|---|---|---|---|---|
+| Documentation | 100 | 80% | **83%** | 86% |
+| Code | 99 | 52% | **60%** | 67% |
+
+The code score is the weaker one, and improving it is the next goal (see [Future improvements](#future-improvements)). The pipeline was tuned on the questions in `data/datasets/`, so a hidden set may score a little lower.
 
 
 ## Project structure
@@ -269,11 +276,11 @@ The code score is the weaker one, and improving it is the next goal (see [Future
 ```
 src/
 ├── __main__.py        Command line (Fire) entry point
-├── utils.py           Stopwords and identifier extraction
-├── index/             Chunking, tokenization, index writing
+├── utils.py           Stopwords, stemming and identifier extraction
+├── index/             Chunking, word processing, index writing
 ├── search/            BM25 search over the index
 ├── answer/            Prompt building and answer generation
-├── llm/LLM.py         Qwen3 tokenizer and model wrapper
+├── llm/LLM.py         Qwen3 model wrapper (used for answering)
 └── models/            Pydantic models for questions, sources and results
 ```
 
@@ -284,5 +291,4 @@ src/
 
 ## Future improvements
 
-- **Python coverage.** Index the whole file, not only functions: classes, dataclass fields, module-level constants, imports and `async def`. This would make the missing code answers reachable.
 - **Embeddings.** Add a small sentence-embedding model next to BM25 and merge the two rankings (for example with reciprocal rank fusion). It would find passages that answer a question without sharing its words.

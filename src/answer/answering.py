@@ -97,15 +97,7 @@ def start_answering(llm: LLM, query: str,
     Returns:
         None.
     """
-    prompt = "Documentation: \n"
-    for source in search_results["retrieved_sources"]:
-        with open(source["file_path"], "r", encoding='utf-8') as f:
-            content = f.read()
-            content = content[source["first_character_index"]:
-                              source["last_character_index"]]
-            prompt += content
-            prompt += "\n\n"
-    prompt += f"Question: {query}"
+    prompt = make_prompt(query, search_results["retrieved_sources"])
     # print(prompt)
     answer = llm.answer(prompt)
     print("Answer:", answer)

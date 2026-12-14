@@ -4,6 +4,7 @@ from ..utils import split_evey_n_character
 
 EMPTY_TEXT_LENGTH = 0
 
+
 def chunk_large_text(max_chunk_size: int, file: str, index: int,
                      text: str, title: str) -> list[Chunk]:
     """Split an oversized text into fixed-size chunks.
@@ -33,12 +34,25 @@ def chunk_large_text(max_chunk_size: int, file: str, index: int,
                 content=content,
                 first_char_index=first,
                 last_char_index=last,
-                tokenized=None,
+                normalized=None,
                 is_code=False))
     return chunks
 
 
-def merge_chunks(chunks: list[Chunk], max_chunk_size: int):
+def merge_chunks(chunks: list[Chunk],
+                 max_chunk_size: int) -> list[Chunk]:
+    """Merge consecutive chunks while they fit in max_chunk_size.
+
+    The chunks must come from the same file and be in order. Merged
+    contents are joined with a newline.
+
+    Args:
+        chunks: Chunks to merge (modified in place).
+        max_chunk_size: Maximum number of characters per merged chunk.
+
+    Returns:
+        The merged chunks, in order.
+    """
     n = len(chunks)
     if n == 0:
         return []
@@ -46,13 +60,14 @@ def merge_chunks(chunks: list[Chunk], max_chunk_size: int):
     j = 1
     ans_chunks = []
     while j < n:
-        if chunks[j].last_char_index- chunks[i].first_char_index <= max_chunk_size:
+        size = chunks[j].last_char_index - chunks[i].first_char_index
+        if size <= max_chunk_size:
             chunks[i].last_char_index = chunks[j].last_char_index
             chunks[i].content += "\n" + chunks[j].content
         else:
             ans_chunks.append(chunks[i])
             i = j
-        j+=1
+        j += 1
     ans_chunks.append(chunks[i])
     return ans_chunks
 
@@ -92,20 +107,19 @@ def chunk_text(
         if current_para_len > max_chunk_size and split_chars_i < len(
                 split_chars) - 1:
             temp_chunks = chunk_text(max_chunk_size,
-                                 file,
-                                 subtexts[i_sub],
-                                 split_chars,
-                                 split_chars_i + 1,
-                                 index=current_index)
+                                     file,
+                                     subtexts[i_sub],
+                                     split_chars,
+                                     split_chars_i + 1,
+                                     index=current_index)
             merged_chunks = merge_chunks(temp_chunks, max_chunk_size)
             chunks += merged_chunks
         elif current_para_len > max_chunk_size:
+            title = ""
             if split_chars[split_chars_i] in ["\n# ", "\n## ", "\n### "]:
-                chunks += chunk_large_text(max_chunk_size,
-                                       file, current_index, subtexts[i_sub], subtexts[i_sub].split('\n')[0])      
-            else:
-                chunks += chunk_large_text(max_chunk_size,
-                                       file, current_index, subtexts[i_sub], "")
+                title = subtexts[i_sub].split('\n')[0]
+            chunks += chunk_large_text(max_chunk_size, file, current_index,
+                                       subtexts[i_sub], title)
         elif len(subtexts[i_sub].strip()) > EMPTY_TEXT_LENGTH:
             chunks.append(
                 Chunk(
@@ -114,7 +128,7 @@ def chunk_text(
                     last_char_index=current_index +
                     current_para_len,
                     content=subtexts[i_sub],
-                    tokenized=None,
+                    normalized=None,
                     is_code=False))
 
     return chunks

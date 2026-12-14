@@ -19,13 +19,13 @@ class Rag:
         pass
 
     def index(self, max_chunk_size: int = 2000) -> None:
-        """Chunk, tokenize and index the vLLM sources.
+        """Chunk and index the vLLM sources into data/processed/index.json.
 
         Args:
             max_chunk_size: Maximum number of characters per chunk (>= 1).
 
         Returns:
-            None. Exits with status 1 on invalid input or interruption.
+            None. Exits with status 1 on invalid arguments.
         """
         try:
             assert isinstance(max_chunk_size,
@@ -53,8 +53,7 @@ class Rag:
             assert isinstance(k, int), "k must be an Int"
             assert k > 0, "k must be at least 1"
             query = args[0]
-            llm = LLM()
-            start_searching(llm, query, k)
+            start_searching(query, k)
         except AssertionError as e:
             print("Error:", e)
             sys.exit(1)
@@ -98,7 +97,7 @@ class Rag:
             assert k > 0, "k must be at least 1"
             query = args[0]
             llm = LLM()
-            search_result = start_searching(llm, query, k)
+            search_result = start_searching(query, k)
             start_answering(llm, query, search_result)
         except AssertionError as e:
             print(e)

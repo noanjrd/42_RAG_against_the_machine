@@ -41,7 +41,7 @@ def large_code_chunk(
                 first_char_index=first,
                 last_char_index=last,
                 content=content,
-                tokenized=None,
+                normalized=None,
                 is_code=True))
     # print(t)
     return chunks
@@ -78,7 +78,8 @@ def chunk_python_code(max_chunk_size: int, file: str) -> list[Chunk]:
             if content is None:
                 continue
             code_size = len(content)
-            chunks += chunk_large_text(max_chunk_size, file, old_index, source[old_index:index], "")
+            chunks += chunk_large_text(max_chunk_size, file, old_index,
+                                       source[old_index:index], "")
             old_index = index + code_size
             if code_size > max_chunk_size:
                 chunks += large_code_chunk(max_chunk_size,
@@ -91,7 +92,7 @@ def chunk_python_code(max_chunk_size: int, file: str) -> list[Chunk]:
                         first_char_index=index,
                         last_char_index=index +
                         code_size,
-                        tokenized=None,
+                        normalized=None,
                         is_code=True))
 
             # print(ast.get_source_segment(source, node))

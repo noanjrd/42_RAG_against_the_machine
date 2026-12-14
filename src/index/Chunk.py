@@ -10,12 +10,12 @@ class Chunk(BaseModel):
         content: Text of the chunk.
         first_char_index: Start offset of the chunk in the file.
         last_char_index: End offset (exclusive) of the chunk in the file.
-        tokenized: Tokens used for the search, None until tokenized.
+        normalized: Words used for the search, None until processed.
         is_code: True for Python code chunks, False for text.
     """
     file_path: str
     content: str
     first_char_index: int
     last_char_index: int
-    tokenized: None | list[str]
+    normalized: None | list[str]
     is_code: bool

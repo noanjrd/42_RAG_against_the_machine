@@ -16,8 +16,7 @@ STOPWORDS = {
     "i", "you", "he", "she", "it", "we", "they", "me", "my", "your", "its",
     "this", "that", "these", "those", "there", "here", "some", "any",
     # question words
-    "what", "which", "who", "whom", "where", "when", "why", "how",
-    ",", ":", ".", "!", ";"
+    "what", "which", "who", "whom", "where", "when", "why", "how"
 }
 
 
@@ -36,12 +35,22 @@ def split_evey_n_character(max_chunk_size: int, text: str) -> list[str]:
                      for i in range(0, n, max_chunk_size)]
     return splitted_text
 
-def stem(word: str):
+
+def stem(word: str) -> str:
+    """Remove a simple English suffix (s, ed, ing) from a word.
+
+    Args:
+        word: Lowercase word.
+
+    Returns:
+        The word without its first matching suffix.
+    """
     for end in ['s', "ed", "ing"]:
         if word.endswith(end):
             word = word[:-len(end)]
             return word
     return word
+
 
 def remove_stopwords(words: list[str]) -> list[str]:
     """Normalize tokens and drop stopwords and punctuation.

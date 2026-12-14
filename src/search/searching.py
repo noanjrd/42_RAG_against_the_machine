@@ -1,7 +1,7 @@
 """BM25 search over the indexed chunks."""
 import json
 from typing import Any
-from .Token import Token
+from .Word import Word
 import math
 from ..models.minimal_source import MinimalSource
 from ..models.student_search import MinimalSearchResults, StudentSearchResults
@@ -9,8 +9,8 @@ import os
 from tqdm import tqdm
 from ..utils import remove_stopwords
 from ..models.rag_dataset import RagDataset
-from ..llm.LLM import LLM
 import re
+
 
 def open_chunks() -> list[dict[str, Any]]:
     """Load the chunks saved in data/processed/index.json.
@@ -42,35 +42,36 @@ def find_index_min(array: list[tuple[int, float]]) -> tuple[int, float]:
     return min_index, min_value
 
 
-def count_tokens(tokens: list[str]) -> dict[str, int]:
-    """Count the occurrences of each distinct token.
+def count_words(words: list[str]) -> dict[str, int]:
+    """Count the occurrences of each distinct word.
 
     Args:
-        tokens: List of tokens.
+        words: List of words.
 
     Returns:
-        A mapping from token to its number of occurrences.
+        A mapping from word to its number of occurrences.
     """
-    unique = set(tokens)
+    unique = set(words)
     d: dict[str, int] = {}
     for item in unique:
-        count = tokens.count(item)
+        count = words.count(item)
         d[item] = count
     return d
 
 
 def calculate_BM25(chunks: list[dict[str, Any]],
-                   tokenized_quest: list[list[Token]],
-                   avg_token_chunks: float,
+                   normalized_quest: list[list[Word]],
+                   avg_word_chunks: float,
                    k: int) -> list[list[tuple[int, float]]]:
     """Score every chunk for every question with BM25.
 
-    Uses k1=1 and b=0.5. Only the k best chunks of each question are kept.
+    Uses k1=1.2 and b=0.5. Only the k best chunks of each question are
+    kept.
 
     Args:
-        chunks: Chunks, each with "tokenized" and "count_list" entries.
-        tokenized_quest: Tokens of each question.
-        avg_token_chunks: Average number of tokens per chunk.
+        chunks: Chunks, each with "normalized" and "count_list" entries.
+        normalized_quest: Words of each question.
+        avg_word_chunks: Average number of words per chunk.
         k: Number of chunks to keep per question.
 
     Returns:
@@ -79,7 +80,7 @@ def calculate_BM25(chunks: list[dict[str, Any]],
     """
     k1 = 1.2
     b = 0.5
-    questions_len = len(tokenized_quest)
+    questions_len = len(normalized_quest)
     top_k_chunks: list[list[tuple[int, float]]] = [
         [] for _ in range(questions_len)]
     nb_chunks = len(chunks)
@@ -87,15 +88,15 @@ def calculate_BM25(chunks: list[dict[str, Any]],
     min_value = [float('+inf')] * questions_len
     for i_chunk, chunk in tqdm(enumerate(chunks), total=len(chunks),
                                desc="Scoring"):
-        len_chunk = len(chunk["tokenized"])
-        for quest_i, quest in enumerate(tokenized_quest):
+        len_chunk = len(chunk["normalized"])
+        for quest_i, quest in enumerate(normalized_quest):
             score = 0
-            for i, token in enumerate(quest):
+            for i, word in enumerate(quest):
                 IDF = math.log(
                     (nb_chunks + 0.5)
-                    / (token.document_frequency + 0.5))
+                    / (word.document_frequency + 0.5))
                 count = chunk["count_list"][quest_i][i]
-                norm = 1 - b + b * (len_chunk / avg_token_chunks)
+                norm = 1 - b + b * (len_chunk / avg_word_chunks)
                 score += IDF * (count * (k1 + 1)) / (count + k1 * norm)
             if len(top_k_chunks[quest_i]) < k:
                 top_k_chunks[quest_i].append((i_chunk, score))
@@ -113,53 +114,53 @@ def calculate_BM25(chunks: list[dict[str, Any]],
     return top_k_chunks
 
 
-def count_tokens_chunks(chunks: list[dict[str, Any]],
-                        tokenized_quest: list[list[Token]]) -> float:
-    """Count query tokens in each chunk and their document frequency.
+def count_words_chunks(chunks: list[dict[str, Any]],
+                       normalized_quest: list[list[Word]]) -> float:
+    """Count query words in each chunk and their document frequency.
 
     Adds a "count_list" entry to every chunk and increments the
-    document_frequency of the tokens (both in place).
+    document_frequency of the words (both in place).
 
     Args:
-        chunks: Chunks, each with a "tokenized" entry.
-        tokenized_quest: Tokens of each question.
+        chunks: Chunks, each with a "normalized" entry.
+        normalized_quest: Words of each question.
 
     Returns:
-        The average number of tokens per chunk.
+        The average number of words per chunk.
     """
-    avg_token_chunks = 0
+    avg_word_chunks = 0
     for chunk in tqdm(chunks, total=len(chunks), desc="Counting query terms"):
-        avg_token_chunks += len(chunk["tokenized"])
+        avg_word_chunks += len(chunk["normalized"])
         chunk["count_list"] = []
-        tokens_occurence = count_tokens(chunk["tokenized"])
-        for tokens in tokenized_quest:
+        words_occurence = count_words(chunk["normalized"])
+        for words in normalized_quest:
             token_count_list = []
-            for token in tokens:
+            for word in words:
                 count = 0
-                if token.token in tokens_occurence:
-                    count = tokens_occurence[token.token]
+                if word.word in words_occurence:
+                    count = words_occurence[word.word]
                 token_count_list.append(count)
                 if count > 0:
-                    token.document_frequency += 1
+                    word.document_frequency += 1
             chunk["count_list"].append(token_count_list)
-    return avg_token_chunks / len(chunks)
+    return avg_word_chunks / len(chunks)
 
 
-def retrieving(tokenized_questions: list[list[Token]],
+def retrieving(normalized_questions: list[list[Word]],
                k: int) -> list[list[MinimalSource]]:
     """Find the k best chunks for each question.
 
     Args:
-        tokenized_questions: Tokens of each question.
+        normalized_questions: Words of each question.
         k: Number of chunks to retrieve per question.
 
     Returns:
         For each question, its k best sources, best first.
     """
     chunks = open_chunks()
-    avg_token_chunks = count_tokens_chunks(chunks, tokenized_questions)
+    avg_word_chunks = count_words_chunks(chunks, normalized_questions)
     top_k_chunks = calculate_BM25(
-        chunks, tokenized_questions, avg_token_chunks, k)
+        chunks, normalized_questions, avg_word_chunks, k)
 
     list_top_minimal_source = []
     for top in top_k_chunks:
@@ -184,7 +185,6 @@ def start_searching_dataset(dataset_path: str,
     dataset file.
 
     Args:
-        llm: LLM whose tokenizer is used.
         dataset_path: Path to the JSON dataset of questions.
         save_directory: Directory where the results are written.
         k: Number of chunks to retrieve per question.
@@ -195,19 +195,18 @@ def start_searching_dataset(dataset_path: str,
     with open(dataset_path, "r", encoding='utf-8') as f:
         rag_dataset = RagDataset.model_validate_json(f.read())
     file_name = os.path.basename(dataset_path)
-    tokenized_questions = []
-    llm = LLM()
+    normalized_questions = []
     for question in rag_dataset.rag_questions:
-        tokens = re.findall(r"[a-z0-9_]+", question.question.lower())
-        tokens = list(set(tokens))
-        tokens = remove_stopwords(tokens)
+        words = re.findall(r"[a-z0-9_]+", question.question.lower())
+        words = list(set(words))
+        words = remove_stopwords(words)
         # tokens += add_identifiers(question.question)
-        list_tokens = []
-        for token in tokens:
-            list_tokens.append(Token(token))
-        tokenized_questions.append(list_tokens)
+        list_words = []
+        for word in words:
+            list_words.append(Word(word))
+        normalized_questions.append(list_words)
 
-    list_top_minimal_source = retrieving(tokenized_questions, k)
+    list_top_minimal_source = retrieving(normalized_questions, k)
 
     list_minimal_search_res = []
     for i_quest, question in enumerate(rag_dataset.rag_questions):
@@ -228,14 +227,21 @@ def start_searching_dataset(dataset_path: str,
     print("Saved student_search_results to", path)
 
 
-def start_searching(llm: LLM, query: str, k: int) -> dict[str, Any]:
-    """
-    """
-    tokenized_query = llm.tokenize(query.lower())
-    tokenized_query = remove_stopwords(tokenized_query)
-    tokens = [[Token(token) for token in tokenized_query]]
+def start_searching(query: str, k: int) -> dict[str, Any]:
+    """Search the k best chunks for one query and print them.
 
-    list_top_minimal_source = retrieving(tokens, k)
+    Args:
+        query: The question.
+        k: Number of chunks to retrieve.
+
+    Returns:
+        A dictionary with "k", "question" and "retrieved_sources".
+    """
+    normalized_query = re.findall(r"[a-z0-9_]+", query.lower())
+    normalized_query = remove_stopwords(normalized_query)
+    words = [[Word(token) for token in normalized_query]]
+
+    list_top_minimal_source = retrieving(words, k)
     output: dict[str, Any] = {
         "k": k, "question": query, "retrieved_sources": []}
     for min_s in list_top_minimal_source[0]:

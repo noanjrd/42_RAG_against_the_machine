@@ -3,7 +3,6 @@ import os
 from .Chunk import Chunk
 from .python_file import chunk_python_code
 from .text_file import chunk_text
-from ..llm.LLM import LLM
 from tqdm import tqdm
 from pydantic import TypeAdapter
 from ..utils import remove_stopwords, add_identifiers
@@ -24,8 +23,8 @@ def save_to_json(chunks: list[Chunk]) -> None:
         f.write(TypeAdapter(list[Chunk]).dump_json(chunks, indent=2))
 
 
-def path_token(path: str) -> list[str]:
-    """Turn a file path into lowercase alphanumeric tokens.
+def path_words(path: str) -> list[str]:
+    """Turn a file path into lowercase alphanumeric words.
 
     The path is made relative to data/raw/vllm-0.10.1 and its extension
     is removed.
@@ -43,31 +42,28 @@ def path_token(path: str) -> list[str]:
     #  meaning ^ (not) [a-z0-9] (any lowercase letter or digit).
 
 
-def tokenize_content(chunks: list[Chunk]) -> None:
-    """Fill the tokenized field of every chunk (in place).
+def process_chunks(chunks: list[Chunk]) -> None:
+    """Fill the normalized field of every chunk (in place).
 
-    Tokens are lowercased and stripped of stopwords. For code chunks the
+    The content is lowercased, split into words and stripped of
+    stopwords; the words of the file path are added. For code chunks the
     identifiers are also added.
 
     Args:
-        chunks: Chunks to tokenize.
-        llm: LLM whose tokenizer is used.
+        chunks: Chunks to process.
 
     Returns:
         None.
     """
     n_chunks = len(chunks)
-    llm = LLM()
-    for i in tqdm(range(n_chunks), desc="Tokenizing"):
+    for i in tqdm(range(n_chunks), desc="Processing chunk"):
         chunk = chunks[i]
         content = chunk.content.lower()
-        # tokenized = llm.tokenize(content)
-        tokenized = remove_stopwords(re.findall(r"[a-z0-9_]+",content) )
-        chunk.tokenized = tokenized
-        tokenized += path_token(chunk.file_path)
+        normalized = remove_stopwords(re.findall(r"[a-z0-9_]+", content))
+        chunk.normalized = normalized
+        normalized += path_words(chunk.file_path)
         if chunk.is_code:
-            chunk.tokenized += add_identifiers(chunk.content)
-    # print(t)
+            chunk.normalized += add_identifiers(chunk.content)
 
     return
 
@@ -81,7 +77,7 @@ def list_all_files() -> list[str]:
     files_list = []
     for root, dirs, files in os.walk("data/raw/vllm-0.10.1"):
         for file in files:
-            name, extension = os.path.splitext(file)
+            _, extension = os.path.splitext(file)
             file = os.path.join(root, file)
             file = file.replace("\\", '/')
             if extension in [".md", ".txt", ".py"]:
@@ -106,7 +102,7 @@ def start_indexing(max_chunk_size: int) -> None:
     print("nb of files:", n_files)
     for i in tqdm(range(n_files), desc="Chunking"):
         file = files_list[i]
-        name, extension = os.path.splitext(file)
+        _, extension = os.path.splitext(file)
         if extension == ".py":
             chunks += chunk_python_code(max_chunk_size, file)
         if extension in [".md", ".txt"]:
@@ -119,7 +115,7 @@ def start_indexing(max_chunk_size: int) -> None:
                 chunks += chunk_text(max_chunk_size, file, text,
                                      ["\n# ", "\n## ", "\n### ", "\n\n", "\n"])
 
-    tokenize_content(chunks)
+    process_chunks(chunks)
     save_to_json(chunks)
     print(f"Ingestion complete! Indexed {len(chunks)} chunks "
           "under data/processed")
