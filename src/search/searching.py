@@ -227,7 +227,7 @@ def start_searching_dataset(dataset_path: str,
     print("Saved student_search_results to", path)
 
 
-def start_searching(query: str, k: int) -> dict[str, Any]:
+def start_searching(query: str, k: int, is_displayed: bool) -> dict[str, Any]:
     """Search the k best chunks for one query and print them.
 
     Args:
@@ -245,8 +245,9 @@ def start_searching(query: str, k: int) -> dict[str, Any]:
     output: dict[str, Any] = {
         "k": k, "question": query, "retrieved_sources": []}
     for min_s in list_top_minimal_source[0]:
-        print(f"{min_s.file_path} [{min_s.first_character_index}:"
-              f"{min_s.last_character_index}]")
+        if is_displayed:
+            print(f"{min_s.file_path} [{min_s.first_character_index}:"
+                  f"{min_s.last_character_index}]")
         output["retrieved_sources"].append(min_s.model_dump())
 
     return output

@@ -1,3 +1,3 @@
-remove punctuations from stopwords
-
 replace src with .
+
+with() closes the file automatically

@@ -53,7 +53,7 @@ class Rag:
             assert isinstance(k, int), "k must be an Int"
             assert k > 0, "k must be at least 1"
             query = args[0]
-            start_searching(query, k)
+            start_searching(query, k, True)
         except AssertionError as e:
             print("Error:", e)
             sys.exit(1)
@@ -97,7 +97,7 @@ class Rag:
             assert k > 0, "k must be at least 1"
             query = args[0]
             llm = LLM()
-            search_result = start_searching(query, k)
+            search_result = start_searching(query, k, False)
             start_answering(llm, query, search_result)
         except AssertionError as e:
             print(e)

@@ -100,5 +100,5 @@ def start_answering(llm: LLM, query: str,
     prompt = make_prompt(query, search_results["retrieved_sources"])
     # print(prompt)
     answer = llm.answer(prompt)
-    print("Answer:", answer)
+    print(answer)
     return
