@@ -5,3 +5,4 @@ downloads
 venv
 .vscode
 data
+.mypy_cache
