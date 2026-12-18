@@ -1,3 +1,0 @@
-replace src with .
-
-with() closes the file automatically
