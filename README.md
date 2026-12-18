@@ -292,3 +292,7 @@ src/
 ## Future improvements
 
 - **Embeddings.** Add a small sentence-embedding model next to BM25 and merge the two rankings (for example with reciprocal rank fusion). It would find passages that answer a question without sharing its words.
+
+## Use of AI
+ 
+AI was used only to help write the documentation (this README and the docstrings). The code was written without AI.
